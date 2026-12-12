@@ -32,7 +32,8 @@ Palette timings come from Aqua-Quip's InstaTouch wall switch guide.
 ## Files
 
 - `index.html` – the whole app
-- `sw.js`, `manifest.webmanifest`, icons – home screen install and offline use
-- `tools/art.html` – source for the icons and share image
+- `sw.js`, `manifest.webmanifest` – home screen install and offline use
+- `icon.svg` – the app icon; `tools/art.html` renders it to the PNG icons and the `og-v2.png` share image
+- `audio/emma/` – spoken cues
 
 Plug settings are saved in the browser on each device only.

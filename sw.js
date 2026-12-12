@@ -1,5 +1,5 @@
-const CACHE = 'pool-lights-2aefff8';
-const ASSETS = ['./', 'index.html', 'manifest.webmanifest', 'icon-192.png', 'icon-512.png', 'apple-touch-icon.png',
+const CACHE = 'pool-lights-9f82f4c';
+const ASSETS = ['./', 'index.html', 'manifest.webmanifest', 'icon.svg', 'icon-v2-192.png', 'icon-v2-512.png', 'apple-touch-icon-v2.png',
   ...['ready', 'off', 'on', 'hold', 'offnow', 'watch', 'done', 'changing'].map(k => `audio/emma/${k}.mp3`)];
 
 self.addEventListener('install', e => {

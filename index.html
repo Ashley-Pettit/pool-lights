@@ -8,20 +8,25 @@
 <meta name="theme-color" content="#050d14">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Pool lights">
-<meta property="og:description" content="Pick a colour, show or custom palette colour. Hands-free with a Wi-Fi plug, or the app times the switch for you.">
+<meta property="og:site_name" content="Pool lights">
+<meta property="og:description" content="Change your pool light colour from your phone. Pick a colour or light show, and the app does the rest.">
 <meta property="og:url" content="https://ashley-pettit.github.io/pool-lights/">
-<meta property="og:image" content="https://ashley-pettit.github.io/pool-lights/og.png">
+<meta property="og:image" content="https://ashley-pettit.github.io/pool-lights/og-v2.png">
+<meta property="og:image:alt" content="Pool lights app: a smiling, glowing pool light">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:image" content="https://ashley-pettit.github.io/pool-lights/og.png">
+<meta name="twitter:title" content="Pool lights">
+<meta name="twitter:description" content="Change your pool light colour from your phone.">
+<meta name="twitter:image" content="https://ashley-pettit.github.io/pool-lights/og-v2.png">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="Pool lights">
 <link rel="manifest" href="manifest.webmanifest">
-<link rel="icon" href="icon-192.png" type="image/png">
-<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="icon" href="favicon-32.png" type="image/png" sizes="32x32">
+<link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon-v2.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -53,15 +58,19 @@ svg.i{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;stroke
 <style>
 .top{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 0 16px}
 .brand{display:flex;align-items:center;gap:12px}
-.mark{width:42px;height:42px;border-radius:12px;background:radial-gradient(circle at 50% 62%,#fff 0 12%,color-mix(in srgb,var(--glow) 80%,#fff) 22%,var(--glow) 48%,#071a24 78%);box-shadow:0 0 0 1px var(--line2),0 6px 20px -6px var(--glow);flex:none}
+.mark{width:42px;height:42px;border-radius:11px;box-shadow:0 0 0 1px var(--line2),0 6px 20px -6px var(--glow);flex:none;display:block}
+.topb{display:flex;align-items:center;gap:8px}
+.getapp{display:inline-flex;align-items:center;gap:6px;min-height:40px;padding:8px 13px;border-radius:999px;border:1px solid var(--line2);background:var(--s1);font-size:14px;font-weight:600;white-space:nowrap}
+.getapp svg.i{width:18px;height:18px;color:var(--acc)}
 .brand h1{font-size:24px}
-.brand p{margin:2px 0 0;color:var(--mut);font-size:13px}
+.brand p{margin:2px 0 0;color:var(--mut);font-size:13px;white-space:nowrap}
 .ibtn{display:inline-grid;place-items:center;width:44px;height:44px;border-radius:50%;background:var(--s1);border:1px solid var(--line);color:var(--ink)}
 .ibtn:active{transform:scale(.95)}
 </style>
 <header class="top">
-  <div class="brand"><span class="mark" aria-hidden="true"></span><div><h1>Pool lights</h1><p>Aqua-Quip Evo · InstaTouch</p></div></div>
-  <button class="ibtn" id="share" type="button" aria-label="Share this app"><svg class="i" viewBox="0 0 24 24"><path d="M12 3v12M7.5 7.5 12 3l4.5 4.5M5 13v6a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-6"/></svg></button>
+  <div class="brand"><img class="mark" src="icon-v2-192.png" alt="" width="42" height="42"><div><h1>Pool lights</h1><p>Aqua-Quip Evo</p></div></div>
+  <div class="topb"><button class="getapp" id="getApp" type="button" hidden><svg class="i" viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="4"/><path d="M12 8v8M8 12h8"/></svg>Save as app</button>
+  <button class="ibtn" id="share" type="button" aria-label="Share this app"><svg class="i" viewBox="0 0 24 24"><path d="M12 3v12M7.5 7.5 12 3l4.5 4.5M5 13v6a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-6"/></svg></button></div>
 </header>
 
 <div class="grid2">
@@ -196,11 +205,12 @@ details.card[open] .chev{transform:rotate(90deg)}
 footer{padding:22px 2px calc(28px + env(safe-area-inset-bottom));color:var(--mut);font-size:13px;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
 </style>
 <div class="card">
+  <button class="rowb" type="button" id="appRow" hidden><span class="ic"><svg class="i" viewBox="0 0 24 24"><rect x="7" y="2" width="10" height="20" rx="2.5"/><path d="M11 18h2"/></svg></span><span class="tx"><b>Save as an app on your phone</b><small>Opens full screen from your home screen, like any other app.</small></span><svg class="i chev" viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg></button>
   <button class="rowb" type="button" id="syncBtn"><span class="ic"><svg class="i" viewBox="0 0 24 24"><path d="M20 11a8 8 0 0 0-14.3-4.9L4 8"/><path d="M4 3v5h5"/><path d="M4 13a8 8 0 0 0 14.3 4.9L20 16"/><path d="M20 21v-5h-5"/></svg></span><span class="tx"><b>Re-sync the lights</b><small>Lights showing different colours? Resets them all to Blue.</small></span><svg class="i chev" viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg></button>
 </div>
 
 <details class="card" id="connCard">
-  <summary class="rowb"><span class="ic"><svg class="i" viewBox="0 0 24 24"><path d="M9 2v6M15 2v6M6 8h12v4a6 6 0 0 1-12 0zM12 18v4"/></svg></span><span class="tx"><b>Wi-Fi plug</b><small id="connSub">Switch the lights hands-free</small></span><span class="badge" id="connBadge">Off</span><svg class="i chev" viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg></summary>
+  <summary class="rowb"><span class="ic"><svg class="i" viewBox="0 0 24 24"><path d="M9 2v6M15 2v6M6 8h12v4a6 6 0 0 1-12 0zM12 18v4"/></svg></span><span class="tx"><b>Wall switch or Wi-Fi plug</b><small id="connSub">Switch the lights hands-free</small></span><span class="badge" id="connBadge">Off</span><svg class="i chev" viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg></summary>
   <div class="body">
     <div class="field"><label for="cType">What switches the lights</label>
       <select id="cType">
@@ -210,7 +220,8 @@ footer{padding:22px 2px calc(28px + env(safe-area-inset-bottom));color:var(--mut
         <option value="hook">Webhooks (Home Assistant and others)</option>
         <option value="shortcut">iPhone Shortcuts (Smart Life, Arlec, Tapo)</option>
       </select></div>
-    <div data-for="manual"><p class="help">The app shows big OFF and ON prompts with beeps, and times every flick for you.</p></div>
+    <div data-for="manual"><p class="help">The app shows big OFF and ON prompts, with beeps and Emma's voice, and times every flick for you.</p></div>
+    <div data-for="manual shortcut kogan" class="sets"><div class="srow"><span>Flick pace<small>For switching by hand</small></span><div class="mini" id="paceSeg"><button type="button" data-pace="std">Standard</button><button type="button" data-pace="slow">Slow</button></div></div></div>
     <div data-for="shelly">
       <p class="help">The app switches the Shelly for you, including custom palette colours. In the Shelly app open <b>User settings, Authorization cloud key</b> for the server and key. The Device ID is under the device's <b>Settings, Device information</b>.</p>
       <div class="field"><label for="cServer">Server address</label><input id="cServer" inputmode="url" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="https://shelly-123-eu.shelly.cloud"></div>
@@ -253,15 +264,6 @@ footer{padding:22px 2px calc(28px + env(safe-area-inset-bottom));color:var(--mut
   </div>
 </details>
 
-<details class="card">
-  <summary class="rowb"><span class="ic"><svg class="i" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg></span><span class="tx"><b>Settings</b><small>Sounds, pace and palette start</small></span><svg class="i chev" viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg></summary>
-  <div class="body sets">
-    <div class="srow"><span>Beeps on each step</span><input type="checkbox" class="tg" id="optBeep" aria-label="Beeps on each step"></div>
-    <div class="srow"><span>Spoken cues<small>Emma says "Off" and "On"</small></span><input type="checkbox" class="tg" id="optVoice" aria-label="Spoken cues"></div>
-    <div class="srow"><span>Flick pace<small>For the wall switch</small></span><div class="mini" id="paceSeg"><button type="button" data-pace="std">Standard</button><button type="button" data-pace="slow">Slow</button></div></div>
-    <div class="field"><label for="optPal">Custom palette starts scrolling from</label><select id="optPal"></select></div>
-  </div>
-</details>
 
 <footer><span>For Aqua-Quip Evo lights with InstaTouch.</span><span id="ver"></span></footer>
 </div>
@@ -315,6 +317,14 @@ footer{padding:22px 2px calc(28px + env(safe-area-inset-bottom));color:var(--mut
 .trow small{display:block;color:var(--mut);font-size:13px}
 .wide{width:100%;margin-top:16px;min-height:54px;font-size:17px}
 .textbtn{display:block;width:100%;margin-top:6px;min-height:46px;border:0;background:none;color:var(--mut);font-weight:600}
+.ihead{display:flex;align-items:center;gap:14px}
+.ihead img{width:64px;height:64px;border-radius:15px;box-shadow:0 8px 22px -8px var(--acc);flex:none}
+.ihead h3{font-size:21px}
+.ihead p{margin:4px 0 0;color:var(--mut);font-size:14px;line-height:1.4}
+.isteps{list-style:none;margin:18px 0 0;padding:0;display:grid;gap:10px}
+.isteps li{display:flex;gap:12px;align-items:flex-start;padding:13px 14px;border-radius:14px;background:var(--s2);border:1px solid var(--line);font-size:15px;line-height:1.45}
+.isteps .n{flex:none;width:26px;height:26px;border-radius:50%;display:grid;place-items:center;background:var(--acc);color:var(--accInk);font-weight:700;font-size:14px;margin-top:-1px}
+.isteps .ii{display:inline-block;width:20px;height:20px;vertical-align:-4px;margin:0 2px;fill:none;stroke:var(--acc);stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 .picks{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:16px}
 .pk{display:flex;align-items:center;gap:10px;text-align:left;padding:10px 12px;min-height:50px;border-radius:14px;background:var(--s2);border:1px solid var(--line);font-weight:600;font-size:14px}
 .pk i{width:24px;height:24px;border-radius:50%;flex:none}
@@ -334,6 +344,16 @@ footer{padding:22px 2px calc(28px + env(safe-area-inset-bottom));color:var(--mut
     <p class="note" id="sNote"></p>
     <button class="primary wide" type="button" id="sGo">Start</button>
     <button class="textbtn" type="button" data-close>Cancel</button>
+  </div>
+</div>
+<div class="layer" id="install" hidden>
+  <div class="scrim" data-close></div>
+  <div class="panel" role="dialog" aria-modal="true" aria-labelledby="iTitle">
+    <div class="grab"></div>
+    <div class="ihead"><img src="icon-v2-192.png" alt="" width="64" height="64"><div><h3 id="iTitle">Save Pool lights as an app</h3><p>It opens full screen from your home screen, with its own icon.</p></div></div>
+    <ol class="isteps" id="iSteps"></ol>
+    <button class="primary wide" type="button" id="iBtn" hidden>Install the app</button>
+    <button class="textbtn" type="button" data-close>Done</button>
   </div>
 </div>
 <div class="layer" id="picker" hidden>
@@ -410,7 +430,7 @@ footer{padding:22px 2px calc(28px + env(safe-area-inset-bottom));color:var(--mut
 <script>
 {
 const $=s=>document.querySelector(s),$$=s=>document.querySelectorAll(s);
-const VER='1.6',BUILD='2aefff8',URL_SELF='https://ashley-pettit.github.io/pool-lights/';
+const VER='1.7',BUILD='9f82f4c',URL_SELF='https://ashley-pettit.github.io/pool-lights/';
 const ALL=['#2563ff','#19d3cf','#2fd16b','#ffb81c','#ff36b8','#ff2b2b','#eef3ff'];
 const M=[
  {name:'Blue',c:['#2563ff']},{name:'Aqua',c:['#19d3cf']},{name:'Green',c:['#2fd16b']},{name:'Gold',c:['#ffb81c']},
@@ -456,7 +476,6 @@ $('#fixed').innerHTML=M.slice(0,7).map((m,i)=>`<button type="button" class="orb"
 $('#shows').innerHTML=M.slice(7,13).map((m,i)=>`<button type="button" class="show" data-m="${i+8}" style="--g:${grad(m.c)};--d:${Math.max(1.5,m.sp*m.c.length/1000).toFixed(1)}s"><span class="pv"></span><b>${m.name}</b><span class="d">${m.d}</span></button>`).join('');
 $('#pal').innerHTML=PAL.map((p,i)=>`<button type="button" class="orb" data-p="${i}" style="--c:${p[1]}"><i></i>${p[0]}</button>`).join('');
 $('#picks').innerHTML=M.map((m,i)=>`<button type="button" class="pk" data-k="${i+1}"><i style="background:${fill(i+1,null)}"></i>${m.name}<span>${i+1}</span></button>`).join('')+'<button type="button" class="pk" data-k="0"><i style="background:#2a3f4b"></i>Not sure</button>';
-$('#optPal').innerHTML='<option value="f">Pure red (palette never used before)</option>'+PAL.map((p,i)=>`<option value="${i}">${p[0]} (the last one picked)</option>`).join('');
 $('#ver').textContent=`v${VER} · ${BUILD}`;
 
 /* tabs */
@@ -629,7 +648,7 @@ document.addEventListener('click',e=>{
  if(b.dataset.p!=null){openSheet(14,+b.dataset.p);return}
  openSheet(+b.dataset.m,null);
 });
-document.addEventListener('keydown',e=>{if(e.key!=='Escape')return;if(!$('#sheet').hidden)closeLayer('#sheet');else if(!$('#picker').hidden){closeLayer('#picker');afterPick()}});
+document.addEventListener('keydown',e=>{if(e.key!=='Escape')return;if(!$('#install').hidden)closeLayer('#install');else if(!$('#sheet').hidden)closeLayer('#sheet');else if(!$('#picker').hidden){closeLayer('#picker');afterPick()}});
 const openPicker=()=>{openLayer('#picker');const f=$('#picks button');f&&f.focus({preventScroll:true})};
 $('#syncBtn').addEventListener('click',()=>openSheet(1,null,true));
 
@@ -777,12 +796,31 @@ const recText=k=>`${recName(k)}\n`+recOf(k).map((x,i)=>`${i+1}. ${x}`).join('\n'
 $('#cCopy').addEventListener('click',()=>copy(recText($('#cRec').value||'1'),'Steps copied'));
 $('#cCopyAll').addEventListener('click',()=>copy(RK.map(([k])=>recText(k)).join('\n\n'),'All 15 scenes copied'));
 
-/* settings */
+/* flick pace */
 $$('#paceSeg button').forEach(b=>{b.setAttribute('aria-pressed',b.dataset.pace===S.pace);b.addEventListener('click',()=>{S.pace=b.dataset.pace;save();$$('#paceSeg button').forEach(x=>x.setAttribute('aria-pressed',x===b))})});
-$('#optBeep').checked=S.beep;$('#optBeep').addEventListener('change',e=>{S.beep=e.target.checked;save()});
-$('#optVoice').checked=S.voice;$('#optVoice').addEventListener('change',e=>{S.voice=e.target.checked;save()});
-const op=$('#optPal');op.value=S.palFresh?'f':String(S.palStart);
-op.addEventListener('change',()=>{if(op.value==='f'){S.palFresh=true;S.palStart=0}else{S.palFresh=false;S.palStart=+op.value}save()});
+
+/* save as app */
+const UA=navigator.userAgent,isIOS=/iP(hone|ad|od)/.test(UA)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
+const isApp=()=>matchMedia('(display-mode: standalone)').matches||navigator.standalone===true;
+let installEvt=null;
+addEventListener('beforeinstallprompt',e=>{e.preventDefault();installEvt=e});
+addEventListener('appinstalled',()=>{installEvt=null;updApp()});
+const ICO={share:'<svg class="ii" viewBox="0 0 24 24"><path d="M12 3v12M7.5 7.5 12 3l4.5 4.5M5 13v6a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-6"/></svg>',add:'<svg class="ii" viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="4"/><path d="M12 8v8M8 12h8"/></svg>',menu:'<svg class="ii" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></svg>',dots:'<svg class="ii" viewBox="0 0 24 24"><circle cx="12" cy="5" r="1"/><circle cx="12" cy="12" r="1"/><circle cx="12" cy="19" r="1"/></svg>'};
+function appSteps(){
+ if(isIOS){
+  if(/EdgiOS/.test(UA))return[`Tap the <b>menu</b> ${ICO.menu} at the bottom right, then <b>Share</b> ${ICO.share}`,`Scroll down and tap <b>Add to Home Screen</b> ${ICO.add}`,'Tap <b>Add</b>. The Pool lights icon appears on your home screen.'];
+  if(/CriOS/.test(UA))return[`Tap <b>Share</b> ${ICO.share} at the top, next to the address`,`Tap <b>Add to Home Screen</b> ${ICO.add}`,'Tap <b>Add</b>. The Pool lights icon appears on your home screen.'];
+  if(/FxiOS|OPiOS|GSA/.test(UA))return[`Open the browser menu and tap <b>Share</b> ${ICO.share}`,`Tap <b>Add to Home Screen</b> ${ICO.add}`,'Tap <b>Add</b>. Not there? Open this page in Safari and try again.'];
+  return[`Tap <b>Share</b> ${ICO.share} in Safari's toolbar`,`Scroll down and tap <b>Add to Home Screen</b> ${ICO.add}`,'Tap <b>Add</b>. The Pool lights icon appears on your home screen.'];
+ }
+ if(/Android/.test(UA))return[`Tap the <b>menu</b> ${ICO.dots} at the top right`,'Tap <b>Install app</b> or <b>Add to Home screen</b>','Tap <b>Install</b>. The Pool lights icon appears with your other apps.'];
+ return['Click the <b>install</b> icon at the right of the address bar (Chrome or Edge)','Click <b>Install</b>','Pool lights opens in its own window. Pin it to your taskbar or dock if you like.'];
+}
+function openApp(){$('#iSteps').innerHTML=appSteps().map((t,i)=>`<li><span class="n">${i+1}</span><span>${t}</span></li>`).join('');$('#iBtn').hidden=!installEvt;openLayer('#install')}
+$('#iBtn').addEventListener('click',async()=>{if(!installEvt)return;installEvt.prompt();try{await installEvt.userChoice}catch(e){}installEvt=null;closeLayer('#install');updApp()});
+function updApp(){const a=isApp();$('#getApp').hidden=a;$('#appRow').hidden=a}
+$('#getApp').addEventListener('click',openApp);$('#appRow').addEventListener('click',openApp);
+updApp();
 
 /* gestures: swipe a panel down to close, pull down to refresh when installed */
 function swipe(layer){
@@ -794,11 +832,11 @@ function swipe(layer){
   else p.style.transform='';y0=null};
  p.addEventListener('touchend',end);p.addEventListener('touchcancel',end);
 }
-swipe($('#sheet'));swipe($('#picker'));
+swipe($('#sheet'));swipe($('#picker'));swipe($('#install'));
 (function(){
  const sa=matchMedia('(display-mode: standalone)').matches||navigator.standalone===true;if(!sa)return;
  const ind=$('#ptr');let py=null,pd=0;
- addEventListener('touchstart',e=>{if(window.scrollY<=0&&$('#sheet').hidden&&$('#picker').hidden&&run.hidden)py=e.touches[0].clientY},{passive:true});
+ addEventListener('touchstart',e=>{if(window.scrollY<=0&&$('#sheet').hidden&&$('#picker').hidden&&$('#install').hidden&&run.hidden)py=e.touches[0].clientY},{passive:true});
  addEventListener('touchmove',e=>{if(py==null)return;pd=Math.max(0,e.touches[0].clientY-py);const d=Math.min(pd,130);ind.style.opacity=Math.min(1,pd/90);ind.style.transform=`translate(-50%,${d*.55-56}px) rotate(${pd*2.4}deg)`},{passive:true});
  addEventListener('touchend',()=>{if(py==null)return;if(pd>95){ind.classList.add('spin');ind.style.transform='translate(-50%,16px)';setTimeout(()=>location.reload(),250)}else{ind.style.transition='opacity .2s,transform .2s';ind.style.opacity=0;ind.style.transform='';setTimeout(()=>ind.style.transition='',220)}py=null;pd=0});
 })();
@@ -807,7 +845,7 @@ swipe($('#sheet'));swipe($('#picker'));
 let tT=null;
 function toast(msg){const t=$('#toast');t.textContent=msg;t.hidden=false;clearTimeout(tT);tT=setTimeout(()=>t.hidden=true,4200)}
 $('#share').addEventListener('click',async()=>{
- const d={title:'Pool lights',text:'Change the pool light colour from your phone',url:URL_SELF};
+ const d={title:'Pool lights',text:'Change the pool light colour from your phone.',url:URL_SELF};
  if(navigator.share){try{await navigator.share(d);return}catch(e){if(e.name==='AbortError')return}}
  try{await navigator.clipboard.writeText(URL_SELF);toast('Link copied')}catch(e){toast(URL_SELF)}
 });
