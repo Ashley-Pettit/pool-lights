@@ -10,8 +10,10 @@ Live: https://ashley-pettit.github.io/pool-lights/
 - Works out the quickest route from the current colour (forward flicks, or a reset to Blue first).
 - **Wall switch mode:** big OFF and ON prompts with beeps and spoken cues, timed to Aqua-Quip's rules.
 - **Wi-Fi plug mode:** switches the power itself through the Shelly Cloud API or any pair of webhooks (Home Assistant and others).
-- **iPhone Shortcuts mode:** runs one Smart Life, Arlec or Tapo scene per colour, and shows the steps to build each scene.
+- **Kogan SmarterHome power board:** runs one Tap-to-Run scene per colour through Siri Shortcuts, with the exact steps for each scene and the socket used.
+- **iPhone Shortcuts mode:** the same idea for Smart Life, Arlec or Tapo plugs.
 - Remembers which mode the lights are in, and can be installed to the home screen.
+- Swipe a panel down to close it. When installed, pull down to refresh.
 
 ## How the lights work
 

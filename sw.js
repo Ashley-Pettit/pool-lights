@@ -1,4 +1,4 @@
-const CACHE = 'pool-lights-a413ebf';
+const CACHE = 'pool-lights-d3ac589';
 const ASSETS = ['./', 'index.html', 'manifest.webmanifest', 'icon-192.png', 'icon-512.png', 'apple-touch-icon.png'];
 
 self.addEventListener('install', e => {
