@@ -1,0 +1,721 @@
+<!DOCTYPE html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Pool lights</title>
+<meta name="description" content="Change your Aqua-Quip Evo pool light colour from your phone. Guided switch timing, or hands-free with a Wi-Fi plug.">
+<meta name="theme-color" content="#050d14">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Pool lights">
+<meta property="og:description" content="Pick a colour, show or custom palette colour. Hands-free with a Wi-Fi plug, or the app times the switch for you.">
+<meta property="og:url" content="https://ashley-pettit.github.io/pool-lights/">
+<meta property="og:image" content="https://ashley-pettit.github.io/pool-lights/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://ashley-pettit.github.io/pool-lights/og.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Pool lights">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon-192.png" type="image/png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+@property --glow{syntax:'<color>';inherits:true;initial-value:#13586f}
+:root{color-scheme:dark;--bg:#050d14;--s1:#0b1820;--s2:#11222d;--s3:#16303e;--line:rgba(255,255,255,.08);--line2:rgba(255,255,255,.14);--ink:#eef5f8;--mut:#8ea6b2;--acc:#4fd8f5;--accInk:#03212b;--warn:#ffb4a8;--glow:#13586f;--sp:900ms;transition:--glow var(--sp) linear}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 -apple-system,BlinkMacSystemFont,"SF Pro Text",Inter,system-ui,sans-serif;overflow-x:clip;-webkit-tap-highlight-color:transparent;-webkit-font-smoothing:antialiased}
+h1,h2,h3{font-family:-apple-system,BlinkMacSystemFont,"SF Pro Display",Inter,system-ui,sans-serif;margin:0;line-height:1.1;letter-spacing:-.02em;font-weight:700}
+button,select,input{font:inherit;color:inherit}
+button{cursor:pointer;-webkit-user-select:none;user-select:none}
+svg.i{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex:none}
+:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.amb{position:fixed;inset:0 0 auto;height:75vh;pointer-events:none;z-index:0;background:radial-gradient(80% 60% at 50% -5%,color-mix(in srgb,var(--glow) 34%,transparent),transparent 72%)}
+.app{position:relative;z-index:1;max-width:560px;margin:0 auto;padding:max(10px,env(safe-area-inset-top)) max(16px,env(safe-area-inset-right)) 0 max(16px,env(safe-area-inset-left))}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div class="amb" aria-hidden="true"></div>
+<div class="app">
+
+<style>
+.top{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 0 16px}
+.brand{display:flex;align-items:center;gap:12px}
+.mark{width:42px;height:42px;border-radius:12px;background:radial-gradient(circle at 50% 62%,#fff 0 12%,color-mix(in srgb,var(--glow) 80%,#fff) 22%,var(--glow) 48%,#071a24 78%);box-shadow:0 0 0 1px var(--line2),0 6px 20px -6px var(--glow);flex:none}
+.brand h1{font-size:24px}
+.brand p{margin:2px 0 0;color:var(--mut);font-size:13px}
+.ibtn{display:inline-grid;place-items:center;width:44px;height:44px;border-radius:50%;background:var(--s1);border:1px solid var(--line);color:var(--ink)}
+.ibtn:active{transform:scale(.95)}
+</style>
+<header class="top">
+  <div class="brand"><span class="mark" aria-hidden="true"></span><div><h1>Pool lights</h1><p>Aqua-Quip Evo · InstaTouch</p></div></div>
+  <button class="ibtn" id="share" type="button" aria-label="Share this app"><svg class="i" viewBox="0 0 24 24"><path d="M12 3v12M7.5 7.5 12 3l4.5 4.5M5 13v6a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-6"/></svg></button>
+</header>
+
+<div class="grid2">
+<div class="colA">
+<style>
+.hero{position:relative;border-radius:26px;padding:12px;background:linear-gradient(180deg,#2f3539,#24292c);box-shadow:0 0 0 1px var(--line),0 30px 70px -30px color-mix(in srgb,var(--glow) 70%,transparent)}
+.hero::before{content:"";position:absolute;inset:0;border-radius:inherit;background:repeating-linear-gradient(90deg,transparent 0 58px,rgba(0,0,0,.28) 58px 60px);pointer-events:none}
+.water{position:relative;height:clamp(230px,62vw,330px);border-radius:16px;overflow:hidden;isolation:isolate;background:
+ radial-gradient(42% 70% at 34% -8%,color-mix(in srgb,var(--glow) 55%,#fff) 0%,color-mix(in srgb,var(--glow) 80%,transparent) 26%,transparent 70%),
+ radial-gradient(42% 70% at 70% -8%,color-mix(in srgb,var(--glow) 55%,#fff) 0%,color-mix(in srgb,var(--glow) 80%,transparent) 26%,transparent 70%),
+ linear-gradient(90deg,transparent 45%,rgba(0,8,14,.42)),
+ linear-gradient(180deg,color-mix(in srgb,var(--glow) 62%,#06232f),color-mix(in srgb,var(--glow) 30%,#020b10));
+ box-shadow:inset 0 0 0 2px rgba(255,255,255,.10),inset 0 10px 30px rgba(0,0,0,.35)}
+.ca{position:absolute;inset:-260px;background-image:var(--ca);background-size:240px 240px;opacity:.3;filter:blur(.7px);mix-blend-mode:soft-light;animation:ca1 22s linear infinite;z-index:1}
+.ca.b{background-size:170px 170px;opacity:.22;animation:ca2 30s linear infinite}
+@keyframes ca1{to{transform:translate(240px,240px)}}
+@keyframes ca2{to{transform:translate(-170px,170px)}}
+.steps{position:absolute;left:0;top:0;bottom:0;width:17%;z-index:2;background:repeating-linear-gradient(90deg,rgba(255,255,255,.12) 0 2px,rgba(255,255,255,.03) 2px 33.3%);border-right:2px solid rgba(255,255,255,.14)}
+.lamp{position:absolute;top:5px;z-index:3;width:30px;height:9px;border-radius:5px;background:color-mix(in srgb,var(--glow) 35%,#fff);box-shadow:0 0 16px 6px var(--glow),0 0 40px 14px color-mix(in srgb,var(--glow) 60%,transparent)}
+.l1{left:calc(34% - 15px)}.l2{left:calc(70% - 15px)}
+.status{position:absolute;left:22px;right:22px;bottom:22px;z-index:4;display:flex;align-items:center;gap:12px;padding:10px 10px 10px 14px;border-radius:18px;background:rgba(3,12,18,.58);-webkit-backdrop-filter:blur(16px) saturate(150%);backdrop-filter:blur(16px) saturate(150%);border:1px solid var(--line2)}
+.dot{width:14px;height:14px;border-radius:50%;background:var(--glow);box-shadow:0 0 12px 2px var(--glow);flex:none}
+.st{flex:1}
+.st span{display:block;font-size:13px;color:var(--mut)}
+.st strong{display:block;font-size:19px;font-weight:700;letter-spacing:-.01em;line-height:1.2}
+.pill{border:1px solid var(--line2);background:rgba(255,255,255,.06);border-radius:999px;padding:9px 14px;min-height:40px;font-size:14px;font-weight:600;white-space:nowrap}
+.power{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}
+.pbtn{display:flex;align-items:center;justify-content:center;gap:8px;min-height:52px;border-radius:16px;border:1px solid var(--line);background:var(--s1);font-weight:600}
+.pbtn[aria-pressed=true]{background:var(--s3);border-color:var(--line2)}
+.pbtn:disabled{opacity:.45}
+.conn-note{display:flex;align-items:center;gap:8px;margin:10px 2px 0;font-size:13px;color:var(--mut)}
+.conn-note i{width:8px;height:8px;border-radius:50%;background:#3ee08f;box-shadow:0 0 8px #3ee08f}
+</style>
+<div class="hero" id="pool" aria-label="Pool preview">
+  <div class="water">
+    <div class="ca"></div><div class="ca b"></div>
+    <div class="steps"></div>
+    <span class="lamp l1"></span><span class="lamp l2"></span>
+  </div>
+  <div class="status">
+    <span class="dot" aria-hidden="true"></span>
+    <div class="st"><span id="nowLbl">Showing now</span><strong id="nowName">Not set yet</strong></div>
+    <button class="pill" id="fix" type="button">Set</button>
+  </div>
+</div>
+<div class="power" id="powerRow" hidden>
+  <button class="pbtn" id="pOn" type="button" aria-pressed="false"><svg class="i" viewBox="0 0 24 24"><path d="M12 3v9"/><path d="M6.3 6.3a8 8 0 1 0 11.4 0"/></svg><span>Lights on</span></button>
+  <button class="pbtn" id="pOff" type="button" aria-pressed="false"><svg class="i" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><path d="M8 12h8"/></svg><span>Lights off</span></button>
+</div>
+<p class="conn-note" id="connNote" hidden><i></i><span id="connNoteT"></span></p>
+</div>
+
+<div class="colB">
+<style>
+.seg{display:grid;grid-template-columns:repeat(3,1fr);gap:4px;padding:4px;margin-top:20px;border-radius:14px;background:var(--s1);border:1px solid var(--line)}
+.seg button{min-height:40px;border:0;border-radius:10px;background:transparent;color:var(--mut);font-weight:600;font-size:15px}
+.seg button[aria-selected=true]{background:var(--s3);color:var(--ink);box-shadow:0 1px 0 rgba(255,255,255,.06) inset,0 4px 12px -4px rgba(0,0,0,.5)}
+.pane{margin-top:12px;padding:16px 14px;border-radius:20px;background:var(--s1);border:1px solid var(--line)}
+.lead{margin:0 2px 14px;color:var(--mut);font-size:14px}
+.orbs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px 6px}
+.orb{display:flex;flex-direction:column;align-items:center;gap:8px;background:none;border:0;padding:4px 0;font-size:13px;font-weight:600;color:var(--mut);line-height:1.2;text-align:center}
+.orb i{display:block;width:58px;height:58px;border-radius:50%;background:radial-gradient(circle at 34% 28%,color-mix(in srgb,var(--c) 35%,#fff) 0,var(--c) 42%,color-mix(in srgb,var(--c) 72%,#000) 100%);box-shadow:0 8px 22px -8px var(--c),inset 0 -3px 8px rgba(0,0,0,.22);transition:transform .15s}
+.orb:active i{transform:scale(.93)}
+.orb[aria-current=true]{color:var(--ink)}
+.orb[aria-current=true] i{outline:2.5px solid var(--c);outline-offset:4px}
+.orbs.sm i{width:46px;height:46px}
+.shows{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.show{display:flex;flex-direction:column;gap:3px;padding:10px;border-radius:16px;background:var(--s2);border:1px solid var(--line);text-align:left}
+.show .pv{display:block;height:64px;border-radius:11px;margin-bottom:7px;background:var(--g);background-size:300% 100%;animation:slide var(--d) linear infinite;box-shadow:inset 0 0 0 1px rgba(255,255,255,.08)}
+@keyframes slide{to{background-position:100% 0}}
+.show b{font-size:15px}
+.show span.d{font-size:13px;color:var(--mut)}
+.show[aria-current=true]{border-color:var(--acc);box-shadow:inset 0 0 0 1px var(--acc)}
+</style>
+<div class="seg" role="tablist" aria-label="Light options">
+  <button role="tab" type="button" id="t-fixed" aria-controls="p-fixed" data-tab="fixed">Colours</button>
+  <button role="tab" type="button" id="t-shows" aria-controls="p-shows" data-tab="shows">Shows</button>
+  <button role="tab" type="button" id="t-custom" aria-controls="p-custom" data-tab="custom">Custom</button>
+</div>
+<div class="pane" id="p-fixed" role="tabpanel" aria-labelledby="t-fixed"><p class="lead" id="leadFixed">Seven solid colours. Tap one and the app works out the quickest way there.</p><div class="orbs" id="fixed"></div></div>
+<div class="pane" id="p-shows" role="tabpanel" aria-labelledby="t-shows" hidden><p class="lead">Six built-in colour shows.</p><div class="shows" id="shows"></div></div>
+<div class="pane" id="p-custom" role="tabpanel" aria-labelledby="t-custom" hidden><p class="lead" id="leadCustom">Any of the 16 palette colours. The light scrolls through them and the app catches the one you picked.</p><div class="orbs sm" id="pal"></div></div>
+
+<style>
+.card{margin-top:14px;border-radius:20px;background:var(--s1);border:1px solid var(--line);overflow:hidden}
+.rowb{display:flex;align-items:center;gap:14px;width:100%;padding:14px 16px;min-height:64px;background:none;border:0;text-align:left}
+.rowb+.rowb{border-top:1px solid var(--line)}
+.ic{display:grid;place-items:center;width:36px;height:36px;border-radius:10px;background:var(--s3);color:var(--acc);flex:none}
+.rowb .tx{flex:1}
+.rowb b{display:block;font-size:15px}
+.rowb small{display:block;font-size:13px;color:var(--mut);line-height:1.35}
+.chev{color:var(--mut)}
+details.card>summary{list-style:none;cursor:pointer}
+details.card>summary::-webkit-details-marker{display:none}
+details.card[open] .chev{transform:rotate(90deg)}
+.badge{font-size:12px;font-weight:700;padding:4px 9px;border-radius:999px;background:var(--s3);color:var(--mut);white-space:nowrap}
+.badge.on{background:rgba(62,224,143,.14);color:#6ff0ad}
+.body{padding:2px 16px 16px;border-top:1px solid var(--line)}
+.field{margin-top:14px}
+.field label{display:block;font-size:13px;font-weight:600;color:var(--mut);margin-bottom:6px}
+.field input,.field select{width:100%;min-height:46px;font-size:16px;padding:10px 12px;border-radius:12px;background:var(--bg);border:1px solid var(--line2)}
+.two{display:grid;grid-template-columns:minmax(0,1fr) 92px;gap:10px}
+.help{font-size:13px;color:var(--mut);margin:12px 0 0;line-height:1.45}
+.help b{color:var(--ink);font-weight:600}
+.btns{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}
+.primary{min-height:48px;padding:12px 22px;border-radius:14px;border:0;background:var(--acc);color:var(--accInk);font-weight:700}
+.primary:disabled{opacity:.4;cursor:not-allowed}
+.ghost{min-height:48px;padding:12px 18px;border-radius:14px;border:1px solid var(--line2);background:transparent;font-weight:600}
+.recipe{margin:12px 0 0;padding:12px 14px 12px 34px;border-radius:12px;background:var(--bg);border:1px solid var(--line);font-size:14px;max-height:240px;overflow:auto}
+.recipe li{margin:2px 0}
+.tl{margin:14px 0 6px}
+.tlbar{display:flex;height:30px;border-radius:9px;overflow:hidden;font-size:12px;font-weight:700}
+.tlbar span{display:grid;place-items:center;color:#03141b;white-space:nowrap}
+.tlax{position:relative;height:18px;font-size:12px;color:var(--mut)}
+.tlax span{position:absolute;transform:translateX(-50%)}
+.legend{display:grid;gap:8px;margin:12px 0 0;padding:0;list-style:none;font-size:14px}
+.legend li{display:flex;gap:10px;align-items:flex-start}
+.legend i{width:12px;height:12px;border-radius:4px;margin-top:5px;flex:none}
+.sets .srow{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 0;min-height:52px;border-bottom:1px solid var(--line)}
+.sets .srow:last-child{border-bottom:0}
+.sets .srow span small{display:block;color:var(--mut);font-size:13px}
+.tg{appearance:none;-webkit-appearance:none;width:51px;height:31px;border-radius:999px;background:var(--s3);position:relative;flex:none;cursor:pointer;transition:background .2s}
+.tg::after{content:"";position:absolute;top:2px;left:2px;width:27px;height:27px;border-radius:50%;background:#fff;box-shadow:0 2px 4px rgba(0,0,0,.3);transition:transform .2s}
+.tg:checked{background:#34c759}
+.tg:checked::after{transform:translateX(20px)}
+.mini{display:flex;gap:4px;padding:3px;border-radius:10px;background:var(--bg);border:1px solid var(--line)}
+.mini button{border:0;background:none;border-radius:8px;padding:7px 12px;font-size:14px;font-weight:600;color:var(--mut);min-height:36px}
+.mini button[aria-pressed=true]{background:var(--s3);color:var(--ink)}
+footer{padding:22px 2px calc(28px + env(safe-area-inset-bottom));color:var(--mut);font-size:13px;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+</style>
+<div class="card">
+  <button class="rowb" type="button" id="syncBtn"><span class="ic"><svg class="i" viewBox="0 0 24 24"><path d="M20 11a8 8 0 0 0-14.3-4.9L4 8"/><path d="M4 3v5h5"/><path d="M4 13a8 8 0 0 0 14.3 4.9L20 16"/><path d="M20 21v-5h-5"/></svg></span><span class="tx"><b>Re-sync the lights</b><small>Lights showing different colours? Resets them all to Blue.</small></span><svg class="i chev" viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg></button>
+  <button class="rowb" type="button" id="fix2"><span class="ic"><svg class="i" viewBox="0 0 24 24"><path d="M4 20h4L19 9l-4-4L4 16z"/></svg></span><span class="tx"><b>Correct the current colour</b><small>Tell the app what the pool is showing right now.</small></span><svg class="i chev" viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg></button>
+</div>
+
+<details class="card" id="connCard">
+  <summary class="rowb"><span class="ic"><svg class="i" viewBox="0 0 24 24"><path d="M9 2v6M15 2v6M6 8h12v4a6 6 0 0 1-12 0zM12 18v4"/></svg></span><span class="tx"><b>Wi-Fi plug</b><small id="connSub">Switch the lights hands-free</small></span><span class="badge" id="connBadge">Off</span><svg class="i chev" viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg></summary>
+  <div class="body">
+    <div class="field"><label for="cType">What switches the lights</label>
+      <select id="cType">
+        <option value="manual">Me, at the wall switch</option>
+        <option value="shelly">Shelly Wi-Fi relay or plug</option>
+        <option value="hook">Webhooks (Home Assistant and others)</option>
+        <option value="shortcut">iPhone Shortcuts (Smart Life, Arlec, Tapo)</option>
+      </select></div>
+    <div data-for="manual"><p class="help">The app shows big OFF and ON prompts with beeps, and times every flick for you.</p></div>
+    <div data-for="shelly">
+      <p class="help">The app switches the Shelly for you, including custom palette colours. In the Shelly app open <b>User settings, Authorization cloud key</b> for the server and key. The Device ID is under the device's <b>Settings, Device information</b>.</p>
+      <div class="field"><label for="cServer">Server address</label><input id="cServer" inputmode="url" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="https://shelly-123-eu.shelly.cloud"></div>
+      <div class="field"><label for="cKey">Authorization cloud key</label><input id="cKey" type="password" autocomplete="off" autocapitalize="off" spellcheck="false"></div>
+      <div class="field two"><div><label for="cDev">Device ID</label><input id="cDev" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="e.g. a8032ab1c2d3"></div><div><label for="cCh">Channel</label><input id="cCh" inputmode="numeric" placeholder="0"></div></div>
+    </div>
+    <div data-for="hook">
+      <p class="help">Any system that turns the light power off and on from a web address, such as Home Assistant webhooks. The app calls these at the right moments.</p>
+      <div class="field"><label for="cOff">Power off URL</label><input id="cOff" inputmode="url" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="https://..."></div>
+      <div class="field"><label for="cOnU">Power on URL</label><input id="cOnU" inputmode="url" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="https://..."></div>
+      <div class="field"><label for="cMeth">Method</label><select id="cMeth"><option>POST</option><option>GET</option></select></div>
+    </div>
+    <div data-for="shortcut">
+      <p class="help">For plugs whose app can run a scene from Siri Shortcuts. Make one scene per colour in your plug app using the steps below, add it to Siri with the name shown, and the app runs it when you tap that colour. Every scene starts with a reset, so the colour is always right. Custom palette colours still use the guided switch.</p>
+      <div class="field"><label for="cPre">Shortcut names start with</label><input id="cPre" autocomplete="off" placeholder="Pool "></div>
+      <div class="field"><label for="cRec">Show the steps for</label><select id="cRec"></select></div>
+      <ol class="recipe" id="recipe"></ol>
+      <div class="btns"><button class="ghost" type="button" id="cCopy">Copy these steps</button></div>
+    </div>
+    <div class="btns"><button class="primary" type="button" id="cSave">Save</button><button class="ghost" type="button" id="cTest">Test: reset to Blue</button></div>
+    <p class="help">Saved on this device only. Nothing is sent anywhere except your own plug service.</p>
+  </div>
+</details>
+
+<details class="card">
+  <summary class="rowb"><span class="ic"><svg class="i" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5v.5"/></svg></span><span class="tx"><b>How these lights change colour</b><small>It's all in how long the power is off</small></span><svg class="i chev" viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg></summary>
+  <div class="body">
+    <div class="tl" aria-hidden="true">
+      <div class="tlbar"><span style="width:16.7%;background:#4a5b64;color:#dde7ec">Too fast</span><span style="width:25%;background:#4fd8f5">Next</span><span style="width:25%;background:#6f8dff">Reset</span><span style="width:33.3%;background:#ffc45a">Same mode</span></div>
+      <div class="tlax"><span style="left:0;transform:none">0 s</span><span style="left:16.7%">2</span><span style="left:41.7%">5</span><span style="left:66.7%">8</span><span style="left:100%;transform:translateX(-100%)">12 s</span></div>
+    </div>
+    <ul class="legend">
+      <li><i style="background:#4fd8f5"></i><span><b>Off 2 to 5 seconds:</b> moves to the next of 14 modes. The app uses about 3.</span></li>
+      <li><i style="background:#6f8dff"></i><span><b>Off 5 to 8 seconds:</b> every light resets to Blue and back in sync.</span></li>
+      <li><i style="background:#ffc45a"></i><span><b>Off over 8 seconds:</b> comes back in the last mode, so switching off for the night is fine.</span></li>
+      <li><i style="background:#f5a8b5"></i><span><b>Custom colour:</b> mode 14 scrolls the palette. Switch off on the colour you want and keep it off 10 seconds to save it.</span></li>
+    </ul>
+  </div>
+</details>
+
+<details class="card">
+  <summary class="rowb"><span class="ic"><svg class="i" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg></span><span class="tx"><b>Settings</b><small>Sounds, pace and palette start</small></span><svg class="i chev" viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg></summary>
+  <div class="body sets">
+    <div class="srow"><span>Beeps on each step</span><input type="checkbox" class="tg" id="optBeep" aria-label="Beeps on each step"></div>
+    <div class="srow"><span>Spoken cues<small>Says "Off" and "On"</small></span><input type="checkbox" class="tg" id="optVoice" aria-label="Spoken cues"></div>
+    <div class="srow"><span>Flick pace<small>For the wall switch</small></span><div class="mini" id="paceSeg"><button type="button" data-pace="std">Standard</button><button type="button" data-pace="slow">Slow</button></div></div>
+    <div class="field"><label for="optPal">Custom palette starts scrolling from</label><select id="optPal"></select></div>
+  </div>
+</details>
+
+<footer><span>For Aqua-Quip Evo lights with InstaTouch.</span><span id="ver"></span></footer>
+</div>
+</div>
+</div>
+
+<style>
+@media (min-width:920px){
+ .app{max-width:1120px;padding-top:24px}
+ .grid2{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:32px;align-items:start}
+ .colA{position:sticky;top:24px}
+ .water{height:420px}
+ .seg{margin-top:0}
+}
+.layer{position:fixed;inset:0;z-index:20;display:flex;align-items:flex-end;justify-content:center}
+.scrim{position:absolute;inset:0;background:rgba(0,5,9,.66);-webkit-backdrop-filter:blur(3px);backdrop-filter:blur(3px);animation:fade .2s}
+.panel{position:relative;width:100%;max-width:520px;max-height:92vh;overflow:auto;background:var(--s1);border:1px solid var(--line2);border-bottom:0;border-radius:26px 26px 0 0;padding:10px 18px calc(18px + env(safe-area-inset-bottom));animation:rise .26s cubic-bezier(.2,.8,.2,1)}
+@media (min-width:620px){.layer{align-items:center}.panel{border-radius:26px;border-bottom:1px solid var(--line2)}}
+@keyframes rise{from{transform:translateY(24px);opacity:0}}
+@keyframes fade{from{opacity:0}}
+.grab{width:38px;height:5px;border-radius:3px;background:var(--line2);margin:0 auto 14px}
+.shead{display:flex;align-items:center;gap:14px}
+.sorb{width:52px;height:52px;border-radius:50%;flex:none}
+.shead h3{font-size:24px}
+.shead p{margin:3px 0 0;color:var(--mut);font-size:14px}
+.stats{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:18px 0 6px}
+.stats div{padding:12px 14px;border-radius:14px;background:var(--s2);border:1px solid var(--line)}
+.stats b{display:block;font-size:26px;letter-spacing:-.02em}
+.stats span{font-size:13px;color:var(--mut)}
+.track{display:flex;gap:0;overflow-x:auto;padding:14px 2px 4px;scrollbar-width:none}
+.track::-webkit-scrollbar{display:none}
+.stp{flex:none;display:flex;flex-direction:column;align-items:center;gap:6px;width:62px;font-size:12px;color:var(--mut);text-align:center;line-height:1.2;position:relative}
+.stp::before{content:"";position:absolute;top:10px;left:-50%;width:100%;height:2px;background:var(--line2);z-index:0}
+.stp:first-child::before{display:none}
+.stp i{width:22px;height:22px;border-radius:50%;position:relative;z-index:1;box-shadow:0 0 0 3px var(--s1)}
+.stp.now i{outline:2px dashed var(--mut);outline-offset:2px;opacity:.8}
+.stp.end{color:var(--ink);font-weight:700}
+.stp.end i{width:26px;height:26px;margin-top:-2px}
+.note{color:var(--mut);font-size:14px;margin:12px 0 0;line-height:1.45}
+.trow{display:flex;align-items:center;justify-content:space-between;gap:14px;margin-top:14px;padding:12px 14px;border-radius:14px;background:var(--s2);border:1px solid var(--line)}
+.trow b{display:block;font-size:15px}
+.trow small{display:block;color:var(--mut);font-size:13px}
+.wide{width:100%;margin-top:16px;min-height:54px;font-size:17px}
+.textbtn{display:block;width:100%;margin-top:6px;min-height:46px;border:0;background:none;color:var(--mut);font-weight:600}
+.picks{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:16px}
+.pk{display:flex;align-items:center;gap:10px;text-align:left;padding:10px 12px;min-height:50px;border-radius:14px;background:var(--s2);border:1px solid var(--line);font-weight:600;font-size:14px}
+.pk i{width:24px;height:24px;border-radius:50%;flex:none}
+.pk span{color:var(--mut);font-weight:500;margin-left:auto;font-size:13px}
+</style>
+<div class="layer" id="sheet" hidden>
+  <div class="scrim" data-close></div>
+  <div class="panel" role="dialog" aria-modal="true" aria-labelledby="sTitle">
+    <div class="grab"></div>
+    <div class="shead"><i class="sorb" id="sDot"></i><div><h3 id="sTitle"></h3><p id="sKind"></p></div></div>
+    <div class="stats" id="sStats"><div><b id="sSteps"></b><span id="sStepsL">switch flicks</span></div><div><b id="sTime"></b><span>start to finish</span></div></div>
+    <div class="track" id="sPath"></div>
+    <label class="trow" id="sResetRow"><span><b>Start with a reset</b><small>Use if the lights might be out of sync</small></span><input type="checkbox" class="tg" id="sReset"></label>
+    <p class="note" id="sNote"></p>
+    <button class="primary wide" type="button" id="sGo">Start</button>
+    <button class="textbtn" type="button" data-close>Cancel</button>
+  </div>
+</div>
+<div class="layer" id="picker" hidden>
+  <div class="scrim" data-close></div>
+  <div class="panel" role="dialog" aria-modal="true" aria-labelledby="pTitle">
+    <div class="grab"></div>
+    <h3 id="pTitle">What's the pool showing?</h3>
+    <p class="note">The app counts from here. Not sure? Pick that, and the next change starts with a reset.</p>
+    <div class="picks" id="picks"></div>
+    <button class="textbtn" type="button" data-close>Cancel</button>
+  </div>
+</div>
+
+<style>
+.run{position:fixed;inset:0;z-index:30;display:flex;flex-direction:column;color:var(--rc,#fff);background:radial-gradient(120% 70% at 50% 30%,color-mix(in srgb,var(--rb,#02070b) 78%,#fff) 0%,var(--rb,#02070b) 55%,color-mix(in srgb,var(--rb,#02070b) 70%,#000) 100%);padding:calc(10px + env(safe-area-inset-top)) 18px calc(20px + env(safe-area-inset-bottom));transition:background .3s}
+.run.dark{background:radial-gradient(120% 70% at 50% 30%,#0b1a23 0%,#03080c 60%)}
+.rbar{display:flex;align-items:center;justify-content:space-between;gap:12px;width:100%;max-width:520px;margin:0 auto;font-weight:600;font-size:15px;min-height:44px}
+.rstop{border:1.5px solid currentColor;background:transparent;border-radius:999px;padding:8px 16px;min-height:40px;font-weight:700;opacity:.9}
+.rprog{display:flex;gap:4px;width:100%;max-width:520px;margin:6px auto 0}
+.rprog span{flex:1;height:4px;border-radius:2px;background:currentColor;opacity:.18}
+.rprog span.done{opacity:.85}
+.rprog span.cur{opacity:.5}
+.rmain{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;width:100%;max-width:520px;margin:0 auto;text-align:center}
+.rring{position:relative;width:min(64vw,250px);aspect-ratio:1}
+.rring svg.ring{width:100%;height:100%;transform:rotate(-90deg)}
+.ring circle{fill:none;stroke:currentColor;stroke-width:6}
+.ring .tr{opacity:.14}
+.ring .ar{stroke-linecap:round}
+.rin{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px}
+.rin svg.i{width:38px;height:38px;stroke-width:2.2;transition:opacity .2s}
+.rin .num{font-size:64px;font-weight:700;letter-spacing:-.03em;line-height:1;font-variant-numeric:tabular-nums}
+.rin .num.small{font-size:30px}
+.word{font-size:clamp(40px,12vw,60px);margin-top:22px}
+.hint{font-size:18px;font-weight:500;opacity:.85;max-width:28ch;margin:10px 0 0;min-height:2.8em}
+.rpal{width:100%;margin-top:18px}
+.bar{position:relative;display:flex;height:40px;border-radius:12px;overflow:hidden;box-shadow:0 0 0 1px rgba(255,255,255,.15)}
+.bar span{flex:1}
+.bar span.tg2{box-shadow:inset 0 0 0 3px #fff,inset 0 0 0 5px #000}
+.pmk{position:absolute;top:0;bottom:0;width:4px;margin-left:-2px;border-radius:2px;background:#fff;box-shadow:0 0 0 2px #000;transition:left .1s linear}
+.rnow{font-size:14px;opacity:.8;margin-top:10px}
+.rfoot{width:100%;max-width:520px;margin:0 auto}
+.big{width:100%;min-height:62px;border-radius:18px;border:0;background:#fff;color:#03141b;font-weight:700;font-size:19px}
+.rdone{display:grid;gap:10px}
+.rdone button{min-height:54px;border-radius:16px;font-weight:700;font-size:17px;border:1.5px solid currentColor;background:transparent}
+.rdone button.fill{background:currentColor}
+.rdone button.fill span{color:var(--rb,#000)}
+.toast{position:fixed;left:50%;bottom:calc(18px + env(safe-area-inset-bottom));transform:translateX(-50%);z-index:40;width:max-content;max-width:min(92vw,460px);background:#eef5f8;color:#03141b;padding:12px 18px;border-radius:16px;font-weight:600;font-size:15px;text-align:center;box-shadow:0 14px 40px rgba(0,0,0,.45);animation:rise .22s}
+</style>
+<div class="run" id="run" hidden role="dialog" aria-modal="true" aria-labelledby="rWord">
+  <div class="rbar"><span id="rStep"></span><button class="rstop" id="rStop" type="button">Stop</button></div>
+  <div class="rprog" id="rProg" aria-hidden="true"></div>
+  <div class="rmain">
+    <div class="rring">
+      <svg class="ring" viewBox="0 0 120 120" aria-hidden="true"><circle class="tr" cx="60" cy="60" r="54"/><circle class="ar" id="rArc" cx="60" cy="60" r="54"/></svg>
+      <div class="rin"><svg class="i" id="rIcon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v9"/><path d="M6.3 6.3a8 8 0 1 0 11.4 0"/></svg><div class="num" id="rNum"></div></div>
+    </div>
+    <h2 class="word" id="rWord" aria-live="assertive"></h2>
+    <p class="hint" id="rHint" aria-live="polite"></p>
+    <div class="rpal" id="rPal" hidden><div class="bar" id="rBar"></div><div class="rnow" id="rNow"></div></div>
+  </div>
+  <div class="rfoot">
+    <button class="big" id="rSee" type="button" hidden>I can see it now: switch off</button>
+    <div class="rdone" id="rDone" hidden><button type="button" class="fill" id="rOk"><span>Looks right</span></button><button type="button" id="rWrong">It's showing something else</button></div>
+  </div>
+</div>
+<div class="toast" id="toast" role="status" hidden></div>
+
+<script>
+{
+const $=s=>document.querySelector(s),$$=s=>document.querySelectorAll(s);
+const VER='1.1',BUILD='a413ebf',URL_SELF='https://ashley-pettit.github.io/pool-lights/';
+const ALL=['#2563ff','#19d3cf','#2fd16b','#ffb81c','#ff36b8','#ff2b2b','#eef3ff'];
+const M=[
+ {name:'Blue',c:['#2563ff']},{name:'Aqua',c:['#19d3cf']},{name:'Green',c:['#2fd16b']},{name:'Gold',c:['#ffb81c']},
+ {name:'Magenta',c:['#ff36b8']},{name:'Red',c:['#ff2b2b']},{name:'White',c:['#eef3ff']},
+ {name:'Seaside',show:1,d:'Cool colours drifting',c:['#2563ff','#19d3cf','#2fd16b','#19d3cf'],sp:2600,tr:2400},
+ {name:'Slow scroll',show:1,d:'Every colour, slowly',c:ALL,sp:2600,tr:2400},
+ {name:'Rapid scroll',show:1,d:'Every colour, quickly',c:ALL,sp:700,tr:600},
+ {name:'Fireworks',show:1,d:'Bursts of colour',c:['#ff2b2b','#ffb81c','#eef3ff','#ff36b8','#2563ff'],sp:480,tr:120,rand:1},
+ {name:'Disco',show:1,d:'High-energy changes',c:ALL,sp:260,tr:60,rand:1},
+ {name:'Flash',show:1,d:'Jumps between colours',c:ALL,sp:900,tr:0},
+ {name:'Custom colour',c:['#c63b8f']}
+];
+const PAL=[['Pure red','#e30a17'],['Deep orange','#f39200'],['Pure green','#5cb531'],['Emerald','#3aa856'],['Digital blue','#2e3f98'],['Indigo','#8c3d96'],['Magenta','#c63b8f'],['Yellow','#f5e400'],['Cyan','#6dc7de'],['RGB white','#ffffff'],['Pink','#f5a8b5'],['Pastel green','#cfe6c3'],['Pastel blue','#bab7e2'],['Mauve','#8e58a6'],['Lime green','#9dc41a'],['Baby blue','#d6ebf4']];
+const T=[1,2.5,6.5,9.5,13,18.5,23,32,40.5,50,59.5,66.5,74.5,86.5,98.5,109];
+const CYCLE=112,RESYNC=6.5,PALOFF=12,LEAD=3,HOLD=2.5;
+const PACE={std:{off:3,on:2.5},slow:{off:3.5,on:4}};
+const AUTO={off:2.6,on:3,rs:5.6,poff:10.6,lag:0.5};
+const KEY='poolLights.v1';
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const CONN0={type:'manual',server:'',key:'',dev:'',ch:'0',offUrl:'',onUrl:'',method:'POST',prefix:'Pool ',blind:false};
+let S={mode:null,pal:null,palStart:0,palFresh:true,pace:'std',beep:true,voice:true,tab:'fixed',power:null,offAt:0,conn:{}};
+try{const v=JSON.parse(localStorage.getItem(KEY)||'null');if(v&&typeof v==='object')Object.assign(S,v)}catch(e){}
+S.conn=Object.assign({},CONN0,S.conn||{});
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+const auto=()=>S.conn.type==='shelly'||S.conn.type==='hook';
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+
+function ink(h){const n=parseInt(h.slice(1),16),r=n>>16&255,g=n>>8&255,b=n&255;return (0.2126*r+0.7152*g+0.0722*b)/255>0.6?'#04121a':'#ffffff'}
+function colourOf(m,p){if(!m)return '#13586f';if(m===14&&p!=null)return PAL[p][1];return M[m-1].c[0]}
+function nameOf(m,p){if(!m)return 'Not set';if(m===14)return p!=null?PAL[p][0]:'Custom colour';return M[m-1].name}
+function grad(cs){return 'linear-gradient(90deg,'+cs.concat(cs[0]).join(',')+')'}
+function fill(m,p){const md=m?M[m-1]:null;if(m===14&&p==null)return 'conic-gradient(#e30a17,#f39200,#f5e400,#5cb531,#6dc7de,#2e3f98,#8c3d96,#e30a17)';if(md&&md.show)return grad(md.c);return colourOf(m,p)}
+
+/* water caustics, drawn once */
+(function(){try{const n=256,c=document.createElement('canvas');c.width=c.height=n;const g=c.getContext('2d'),im=g.createImageData(n,n),d=im.data,P=[];
+ for(let i=0;i<20;i++)P.push([Math.random()*n,Math.random()*n]);
+ const W=2*Math.PI/n;for(let y=0;y<n;y++)for(let x=0;x<n;x++){const wx=x+8*Math.sin(W*2*y)+4*Math.sin(W*5*y),wy=y+8*Math.sin(W*3*x)+4*Math.sin(W*4*x);let a=1e9,b=1e9;for(const p of P){let dx=Math.abs(p[0]-(wx+n)%n),dy=Math.abs(p[1]-(wy+n)%n);if(dx>n/2)dx=n-dx;if(dy>n/2)dy=n-dy;const q=dx*dx+dy*dy;if(q<a){b=a;a=q}else if(q<b)b=q}
+  const v=Math.max(0,1-(Math.sqrt(b)-Math.sqrt(a))/7),k=(y*n+x)*4;d[k]=d[k+1]=d[k+2]=255;d[k+3]=Math.round(v*v*v*235)}
+ g.putImageData(im,0,0);$('#pool').style.setProperty('--ca',`url(${c.toDataURL()})`)}catch(e){}})();
+
+/* render options */
+$('#fixed').innerHTML=M.slice(0,7).map((m,i)=>`<button type="button" class="orb" data-m="${i+1}" style="--c:${m.c[0]}"><i></i>${m.name}</button>`).join('');
+$('#shows').innerHTML=M.slice(7,13).map((m,i)=>`<button type="button" class="show" data-m="${i+8}" style="--g:${grad(m.c)};--d:${Math.max(1.5,m.sp*m.c.length/1000).toFixed(1)}s"><span class="pv"></span><b>${m.name}</b><span class="d">${m.d}</span></button>`).join('');
+$('#pal').innerHTML=PAL.map((p,i)=>`<button type="button" class="orb" data-p="${i}" style="--c:${p[1]}"><i></i>${p[0]}</button>`).join('');
+$('#picks').innerHTML=M.map((m,i)=>`<button type="button" class="pk" data-k="${i+1}"><i style="background:${fill(i+1,null)}"></i>${m.name}<span>${i+1}</span></button>`).join('')+'<button type="button" class="pk" data-k="0"><i style="background:#2a3f4b"></i>Not sure</button>';
+$('#optPal').innerHTML='<option value="f">Pure red (palette never used before)</option>'+PAL.map((p,i)=>`<option value="${i}">${p[0]} (the last one picked)</option>`).join('');
+$('#cRec').innerHTML=M.slice(0,13).map((m,i)=>`<option value="${i+1}">${m.name}</option>`).join('');
+$('#ver').textContent=`v${VER} · ${BUILD}`;
+
+/* tabs */
+function tab(t){$$('[data-tab]').forEach(b=>{const on=b.dataset.tab===t;b.setAttribute('aria-selected',on);b.tabIndex=on?0:-1});['fixed','shows','custom'].forEach(k=>$('#p-'+k).hidden=k!==t);S.tab=t;save()}
+$$('[data-tab]').forEach(b=>b.addEventListener('click',()=>tab(b.dataset.tab)));
+$('.seg').addEventListener('keydown',e=>{const k=['fixed','shows','custom'];let i=k.indexOf(S.tab);if(e.key==='ArrowRight')i=(i+1)%3;else if(e.key==='ArrowLeft')i=(i+2)%3;else return;tab(k[i]);$('#t-'+k[i]).focus()});
+tab(['fixed','shows','custom'].includes(S.tab)?S.tab:'fixed');
+
+/* hero */
+const root=document.documentElement;let hT=null;
+function setGlow(c,tr){root.style.setProperty('--sp',(tr==null?900:tr)+'ms');root.style.setProperty('--glow',c)}
+function marks(){
+ $$('[data-m]').forEach(b=>b.setAttribute('aria-current',String(+b.dataset.m===S.mode)));
+ $$('[data-p]').forEach(b=>b.setAttribute('aria-current',String(S.mode===14&&+b.dataset.p===S.pal)));
+}
+function hero(){
+ clearInterval(hT);const m=S.mode,off=auto()&&S.power==='off';
+ $('#nowLbl').textContent=off?'Lights off · set to':m?'Showing now':'Not set yet';
+ $('#nowName').textContent=m?nameOf(m,S.pal):'Tap Set to start';
+ $('#fix').textContent=m?'Change':'Set';
+ marks();power();
+ const md=m?M[m-1]:null;
+ if(off){setGlow('#0a2a36');return}
+ if(!md||!md.show||reduce){setGlow(colourOf(m,S.pal));return}
+ let i=0;setGlow(md.c[0],md.tr);
+ hT=setInterval(()=>{i=md.rand?Math.floor(Math.random()*md.c.length):(i+1)%md.c.length;setGlow(md.c[i],md.tr)},md.sp);
+}
+
+/* sound */
+let AC=null;
+function audio(){try{if(!AC)AC=new(window.AudioContext||window.webkitAudioContext)();if(AC.state==='suspended')AC.resume().catch(()=>{})}catch(e){AC=null}}
+function beep(f,dur,when,vol){if(!S.beep||!AC)return;try{const t=AC.currentTime+(when||0),o=AC.createOscillator(),g=AC.createGain();o.type='sine';o.frequency.value=f;g.gain.setValueAtTime(0.0001,t);g.gain.exponentialRampToValueAtTime(vol||0.3,t+0.01);g.gain.exponentialRampToValueAtTime(0.0001,t+(dur||0.15));o.connect(g);g.connect(AC.destination);o.start(t);o.stop(t+(dur||0.15)+0.03)}catch(e){}}
+function say(w){if(!S.voice||!('speechSynthesis' in window))return;try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(w);u.lang='en-AU';u.rate=1.1;speechSynthesis.speak(u)}catch(e){}}
+
+/* plug drivers */
+function fetchT(u,o,ms){const c=new AbortController(),t=setTimeout(()=>c.abort(),ms||9000);return fetch(u,Object.assign({},o,{signal:c.signal})).finally(()=>clearTimeout(t))}
+function errText(e){if(!e)return 'Shelly said no';if(typeof e==='string')return e;const k=Object.keys(e)[0];return ({wrong_channel:'That channel number is wrong',device_not_online:'The Shelly is offline',invalid_header:'The cloud key looks wrong',unauthorized:'The cloud key looks wrong',max_req:'Too many requests, wait a moment'})[k]||String(e[k]||k)}
+async function shelly(on){
+ const c=S.conn,base=c.server.trim().replace(/\/+$/,''),u=base+'/device/relay/control';
+ if(!/^https:\/\//.test(base)||!c.key.trim()||!c.dev.trim())throw new Error('Fill in the Shelly server, key and Device ID first');
+ const body=()=>new URLSearchParams({channel:String(parseInt(c.ch,10)||0),turn:on?'on':'off',id:c.dev.trim(),auth_key:c.key.trim()});
+ if(!c.blind){
+  try{const r=await fetchT(u,{method:'POST',body:body()});let j=null;try{j=await r.json()}catch(e){}
+   if(j&&j.isok===false)throw Object.assign(new Error(errText(j.errors)),{shelly:1});
+   if(!r.ok)throw Object.assign(new Error('Shelly cloud replied '+r.status),{shelly:1});
+   return}
+  catch(e){if(e.shelly||e.name==='AbortError')throw e;c.blind=true;save()}
+ }
+ await fetchT(u,{method:'POST',body:body(),mode:'no-cors'});
+}
+async function hook(on){const c=S.conn,u=(on?c.onUrl:c.offUrl).trim();if(!/^https:\/\//.test(u))throw new Error('Both webhook addresses need to start with https://');await fetchT(u,{method:c.method==='GET'?'GET':'POST',mode:'no-cors'})}
+async function setPower(on){if(S.conn.type==='shelly')await shelly(on);else await hook(on);S.power=on?'on':'off';if(!on)S.offAt=Date.now();save()}
+
+/* power buttons */
+let pT=null;
+function power(){
+ const a=auto();$('#powerRow').hidden=!a;$('#connNote').hidden=!a&&S.conn.type!=='shortcut';
+ $('#connNoteT').textContent=S.conn.type==='shelly'?'Shelly connected, switching is hands-free':S.conn.type==='hook'?'Webhooks connected, switching is hands-free':'Colours run your iPhone Shortcuts';
+ $('#connBadge').textContent={manual:'Off',shelly:'Shelly',hook:'Webhooks',shortcut:'Shortcuts'}[S.conn.type];
+ $('#connBadge').classList.toggle('on',S.conn.type!=='manual');
+ $('#connSub').textContent=S.conn.type==='manual'?'Switch the lights hands-free':'Connected. Tap to change';
+ $('#leadFixed').textContent=auto()?'Seven solid colours. Tap one and the plug does the switching.':'Seven solid colours. Tap one and the app works out the quickest way there.';
+ if(!a)return;
+ $('#pOn').setAttribute('aria-pressed',S.power==='on');$('#pOff').setAttribute('aria-pressed',S.power==='off');
+ clearInterval(pT);
+ const wait=()=>Math.ceil((9000-(Date.now()-S.offAt))/1000);
+ const upd=()=>{const w=S.power==='off'?wait():0;$('#pOn').disabled=w>0;$('#pOn span').textContent=w>0?`Wait ${w} s`:'Lights on';if(w<=0)clearInterval(pT)};
+ upd();if(S.power==='off'&&wait()>0)pT=setInterval(upd,250);
+}
+$('#pOff').addEventListener('click',async()=>{try{await setPower(false);toast('Lights off. They come back on in the same colour.')}catch(e){toast(e.message)}hero()});
+$('#pOn').addEventListener('click',async()=>{try{await setPower(true);toast('Lights on')}catch(e){toast(e.message)}hero()});
+
+/* planning */
+function plan(t,force){
+ const p=auto()?AUTO:(PACE[S.pace]||PACE.std),flick=p.off+p.on,rs=(auto()?AUTO.rs:RESYNC)+p.on,cur=S.mode;
+ let fwd=null;
+ if(cur){fwd=(t-cur+14)%14;if(fwd===0&&t===14)fwd=14}
+ const costF=fwd==null?Infinity:fwd*flick,costR=rs+(t-1)*flick;
+ const reset=!!force||cur==null||costR<costF;
+ const flicks=reset?t-1:fwd;
+ const path=[];let m=reset?1:cur;
+ if(reset)path.push({reset:1,mode:1});
+ for(let i=0;i<flicks;i++){m=m%14+1;path.push({mode:m})}
+ return {reset,flicks,path,secs:(reset?rs:0)+flicks*flick};
+}
+function scrollDelay(t){let d=(T[t]-T[S.palStart]+CYCLE)%CYCLE;d+=S.palFresh?0.7:0.2;if(auto())d-=AUTO.lag;return Math.max(0.8,d)}
+function phases(pl,palT){
+ const a=auto(),p=a?AUTO:(PACE[S.pace]||PACE.std),out=[{k:'lead',d:a?(S.power==='on'?1.2:3):LEAD,pw:a?true:undefined}];
+ for(const st of pl.path){
+  if(st.reset){out.push({k:'roff',d:a?AUTO.rs:RESYNC,pw:false});out.push({k:'on',d:p.on,mode:1,pw:true})}
+  else{out.push({k:'off',d:p.off,to:st.mode,pw:false});out.push({k:'on',d:p.on,mode:st.mode,pw:true})}
+ }
+ if(palT!=null){
+  out.pop();
+  out.push({k:'scroll',d:scrollDelay(palT),mode:14,pal:palT,from:S.palStart,fresh:S.palFresh,pw:true});
+  out.push({k:'poff',d:a?AUTO.poff:PALOFF,pal:palT,pw:false});
+  out.push({k:'on',d:HOLD,mode:14,pal:palT,fin:1,pw:true});
+ }else{const l=out[out.length-1];l.d=HOLD;l.fin=1}
+ if(!a)out.forEach(f=>delete f.pw);
+ return out;
+}
+function recipe(t){const s=['Turn off','Wait 6 seconds','Turn on'];for(let i=1;i<t;i++)s.push('Wait 3 seconds','Turn off','Wait 3 seconds','Turn on');return s}
+
+/* sheet */
+let pending=null,lastFocus=null;
+function openLayer(id){lastFocus=document.activeElement;$(id).hidden=false;document.body.style.overflow='hidden'}
+function closeLayer(id){$(id).hidden=true;if($('#run').hidden)document.body.style.overflow='';if(lastFocus&&lastFocus.focus)lastFocus.focus()}
+function openSheet(m,p,sync){
+ if(S.conn.type==='shortcut'&&m!==14&&!sync)return runShortcut(m);
+ pending={m,p,sync:!!sync};
+ const dot=$('#sDot');dot.style.background=sync?'#2563ff':fill(m,p);dot.style.boxShadow=`0 0 26px -2px ${sync?'#2563ff':colourOf(m,p)}`;
+ $('#sTitle').textContent=sync?'Re-sync the lights':m===14?PAL[p][0]:M[m-1].name;
+ $('#sKind').textContent=sync?'Every light goes to Blue, together':m===14?'Custom palette colour':M[m-1].show?`Light show · mode ${m}`:`Solid colour · mode ${m}`;
+ $('#sReset').checked=sync||S.mode==null;$('#sReset').disabled=sync||S.mode==null;$('#sResetRow').hidden=!!sync;
+ fillSheet();openLayer('#sheet');$('#sGo').focus();
+}
+function fillSheet(){
+ const {m,p,sync}=pending,pl=plan(m,$('#sReset').checked||sync),a=auto();
+ const same=!pl.reset&&pl.flicks===0;
+ const secs=Math.round((a?1.5:LEAD)+pl.secs+(m===14?scrollDelay(p)+(a?AUTO.poff:PALOFF):0));
+ $('#sStats').hidden=same;
+ $('#sSteps').textContent=(pl.reset?1:0)+pl.flicks+(m===14?1:0);$('#sStepsL').textContent=a?'power switches':'switch flicks';
+ $('#sTime').textContent=secs+' s';
+ const st=[];
+ if(S.mode&&!pl.reset)st.push(`<span class="stp now"><i style="background:${fill(S.mode,S.pal)}"></i>Now</span>`);
+ pl.path.forEach((x,i)=>{const end=i===pl.path.length-1&&m!==14;st.push(`<span class="stp${end?' end':''}"><i style="background:${fill(x.mode,null)}"></i>${x.reset?'Reset':esc(M[x.mode-1].name)}</span>`)});
+ if(m===14)st.push(`<span class="stp end"><i style="background:${PAL[p][1]}"></i>${esc(PAL[p][0])}</span>`);
+ $('#sPath').innerHTML=same?'':st.join('');
+ let note;
+ if(same)note=`The lights are already on ${M[m-1].name}. Turn on the reset above to run it anyway.`;
+ else if(a)note='The plug does all the switching. Watch the pool, or keep this screen open to follow along.';
+ else note='Stand at the light switch with the lights on. The app tells you exactly when to switch off and on.';
+ if(!same&&m===14)note+=` At Custom colour the light scrolls from ${PAL[S.palStart][0]} to ${PAL[p][0]}, then the power stays off about 11 seconds to save it.${a?'':' If you see it before the countdown ends, tap "I can see it now".'}`;
+ $('#sNote').textContent=note;
+ $('#sGo').disabled=same;$('#sGo').textContent=a?'Change colour':"I'm at the switch, start";
+ requestAnimationFrame(()=>{const tr=$('#sPath');tr.scrollLeft=tr.scrollWidth});
+}
+$('#sReset').addEventListener('change',fillSheet);
+$('#sGo').addEventListener('click',()=>{audio();const {m,p,sync}=pending,pl=plan(m,$('#sReset').checked||sync);$('#sheet').hidden=true;startRun(phases(pl,m===14?p:null))});
+
+/* shortcuts mode */
+function runShortcut(m){
+ const n=(S.conn.prefix||'')+M[m-1].name;
+ S.mode=m;save();hero();toast(`Running the "${n}" shortcut`);
+ location.href='shortcuts://run-shortcut?name='+encodeURIComponent(n);
+}
+
+/* clicks */
+document.addEventListener('click',e=>{
+ const b=e.target.closest('[data-m],[data-p],[data-k],[data-close]');if(!b)return;
+ if(b.dataset.close!=null){closeLayer('#'+b.closest('.layer').id);return}
+ if(b.dataset.k!=null){const k=+b.dataset.k;S.mode=k||null;save();closeLayer('#picker');hero();toast(k?`Got it. Counting from ${nameOf(S.mode,S.pal)}.`:'No worries. The next change starts with a reset.');return}
+ if(b.dataset.p!=null){openSheet(14,+b.dataset.p);return}
+ openSheet(+b.dataset.m,null);
+});
+document.addEventListener('keydown',e=>{if(e.key!=='Escape')return;if(!$('#sheet').hidden)closeLayer('#sheet');else if(!$('#picker').hidden)closeLayer('#picker')});
+const openPicker=()=>{openLayer('#picker');const f=$('#picks button');f&&f.focus()};
+$('#fix').addEventListener('click',openPicker);$('#fix2').addEventListener('click',openPicker);
+$('#syncBtn').addEventListener('click',()=>openSheet(1,null,true));
+
+/* runner */
+const run=$('#run'),arc=$('#rArc'),CIRC=2*Math.PI*54;arc.style.strokeDasharray=CIRC;
+const PW='<path d="M12 3v9"/><path d="M6.3 6.3a8 8 0 1 0 11.4 0"/>',OK='<path d="M5 12.5l4.5 4.5L19 7.5"/>';
+let R=null;
+function startRun(ph){
+ R={ph,i:0,n:0,flicks:ph.filter(f=>/off/.test(f.k)).length,auto:auto()};
+ run.hidden=false;document.body.style.overflow='hidden';
+ $('#rStop').hidden=false;$('#rDone').hidden=true;$('#rIcon').innerHTML=PW;
+ $('#rProg').innerHTML='<span></span>'.repeat(R.flicks);
+ try{if(navigator.wakeLock)navigator.wakeLock.request('screen').then(l=>{if(R)R.wl=l;else l.release()}).catch(()=>{})}catch(e){}
+ enter(0);R.iv=setInterval(tick,60);$('#rStop').focus();
+}
+async function enter(i){
+ const f=R.ph[i],me=R;R.i=i;R.busy=false;
+ if(/off/.test(f.k))R.n++;
+ $('#rPal').hidden=f.k!=='scroll';$('#rSee').hidden=f.k!=='scroll'||R.auto;
+ if(f.k==='scroll')$('#rBar').innerHTML=PAL.map((p,j)=>`<span style="background:${p[1]}"${j===f.pal?' class="tg2"':''}></span>`).join('')+'<div class="pmk" id="rMark"></div>';
+ if(f.pw!==undefined){
+  R.busy=true;paint(f,0,true);
+  try{await setPower(f.pw)}catch(e){if(R===me)fail(e);return}
+  if(R!==me)return;R.busy=false;
+ }
+ R.t0=performance.now();R.last=Math.ceil(f.d);
+ if(f.k==='on'||f.k==='scroll'){S.mode=f.mode;if(f.fin&&f.pal!=null){S.pal=f.pal;S.palStart=f.pal;S.palFresh=false}save()}
+ if(!R.auto)cue(f);else if(f.fin)beep(880,.25);
+ paint(f,0);
+}
+function cue(f){
+ if(f.k==='lead'){say('Get ready');beep(520,.08)}
+ else if(f.k==='off'){beep(330,.15);beep(330,.15,.22);say('Off')}
+ else if(f.k==='roff'){beep(330,.15);beep(330,.15,.22);say('Off, and hold')}
+ else if(f.k==='poff'){beep(330,.15);beep(330,.15,.22);say('Off now')}
+ else if(f.k==='on'){beep(880,.25);say('On')}
+ else if(f.k==='scroll'){beep(880,.25);say('On. Watch the pool')}
+}
+function idxAt(f,e){
+ if(f.fresh&&e<T[0])return 0;
+ const t=(((f.fresh?e:T[f.from]+e)%CYCLE)+CYCLE)%CYCLE,span=CYCLE-T[15]+T[0];
+ if(t<T[0])return (15+(t+CYCLE-T[15])/span)%16;
+ for(let j=0;j<15;j++)if(t<T[j+1])return j+(t-T[j])/(T[j+1]-T[j]);
+ return (15+(t-T[15])/span)%16;
+}
+function paint(f,e,sending){
+ const a=R.auto,r=Math.max(0,f.d-e),isOff=/off/.test(f.k)||(f.k==='lead'&&!a);
+ let bg=null,word,hint;
+ if(f.k==='lead'){word=a?'Starting':'Get ready';hint=a?'Connecting to your plug':'Lights on, hand on the switch'}
+ else if(f.k==='off'){word=a?'Off':'Switch off';hint=`Next: ${M[f.to-1].name}`}
+ else if(f.k==='roff'){word=a?'Off':'Off and hold';hint='Resetting every light to Blue'}
+ else if(f.k==='poff'){word=a?'Off':'Keep it off';hint='The light is saving your colour'}
+ else if(f.k==='on'){bg=f.fin?colourOf(f.mode,f.pal):colourOf(f.mode,null);word=a?'On':'Switch on';hint=f.fin?`Should be ${nameOf(f.mode,f.pal)} now`:`Lights move to ${M[f.mode-1].name}`}
+ else{word='Watch';hint=a?`The plug switches off on ${PAL[f.pal][0]}`:`Switch off the moment it shows ${PAL[f.pal][0]}`;
+  const x=idxAt(f,e),mk=$('#rMark');if(mk)mk.style.left=((x+0.5)/16*100)+'%';$('#rNow').textContent='Should be near '+PAL[Math.round(x)%16][0]}
+ if(sending){hint='Sending to your plug…'}
+ run.classList.toggle('dark',!bg);run.style.setProperty('--rb',bg||'#02070b');run.style.setProperty('--rc',bg?ink(bg):'#ffffff');
+ $('#rWord').textContent=word;$('#rHint').textContent=hint;
+ const num=$('#rNum');num.classList.toggle('small',f.k==='scroll');num.textContent=sending?'':f.k==='scroll'?`Off in ${Math.ceil(r)}`:Math.ceil(r);
+ $('#rIcon').style.opacity=isOff&&f.k!=='lead'?.35:1;
+ $('#rStep').textContent=f.k==='lead'?'Get ready':f.k==='scroll'||f.k==='poff'?'Custom colour':f.fin?'Last step':`Step ${R.n} of ${R.flicks}`;
+ [...$('#rProg').children].forEach((s,j)=>{s.className=j<R.n-1||(j===R.n-1&&f.k==='on')?'done':j===R.n-1?'cur':''});
+ arc.style.strokeDashoffset=sending?0:CIRC*Math.min(1,e/f.d);
+}
+function tick(){
+ if(!R||R.busy||R.t0==null)return;const f=R.ph[R.i],e=(performance.now()-R.t0)/1000;
+ if(e>=f.d){R.t0=null;if(R.i+1<R.ph.length)enter(R.i+1);else done();return}
+ const w=Math.ceil(f.d-e);
+ if(!R.auto&&/lead|roff|poff|scroll/.test(f.k)&&w<=3&&w!==R.last){R.last=w;beep(620,.05,0,.2)}
+ paint(f,e);
+}
+function stopTimers(){if(!R)return;clearInterval(R.iv);try{R.wl&&R.wl.release()}catch(e){}}
+function done(){
+ stopTimers();R.t0=null;const c=colourOf(S.mode,S.pal);
+ run.classList.remove('dark');run.style.setProperty('--rb',c);run.style.setProperty('--rc',ink(c));
+ $('#rIcon').innerHTML=OK;$('#rIcon').style.opacity=1;
+ $('#rWord').textContent='All set';$('#rNum').textContent='';arc.style.strokeDashoffset=0;
+ $('#rHint').textContent=`Lights should now be ${nameOf(S.mode,S.pal)}.`;
+ $('#rStep').textContent='';$$('#rProg span').forEach(s=>s.className='done');
+ $('#rStop').hidden=true;$('#rSee').hidden=true;$('#rPal').hidden=true;$('#rDone').hidden=false;$('#rOk').focus();
+}
+async function fail(e){
+ stopTimers();const wasOff=S.power==='off';R=null;run.hidden=true;document.body.style.overflow='';S.mode=null;save();hero();
+ toast("Couldn't reach the plug: "+e.message+(wasOff?'. The lights may be off.':''));
+}
+function closeRun(){stopTimers();R=null;run.hidden=true;document.body.style.overflow='';try{speechSynthesis.cancel()}catch(e){}hero()}
+$('#rSee').addEventListener('click',()=>{if(R&&!R.busy&&R.ph[R.i].k==='scroll'){R.t0=null;enter(R.i+1)}});
+$('#rStop').addEventListener('click',async()=>{
+ if(!R)return;const f=R.ph[R.i],a=R.auto,inOff=/off/.test(f.k);
+ if(inOff)S.mode=null;
+ closeRun();
+ if(a&&(inOff||S.power==='off')){try{await setPower(true)}catch(e){}hero()}
+ save();toast(S.mode?`Stopped. Lights should be on ${nameOf(S.mode,S.pal)}.`:a?'Stopped. Lights are back on. Tap Set if the colour looks wrong.':'Stopped mid-step. Turn the lights on, then tap Set.');
+});
+$('#rOk').addEventListener('click',closeRun);
+$('#rWrong').addEventListener('click',()=>{closeRun();openPicker()});
+
+/* connection form */
+const F={type:$('#cType'),server:$('#cServer'),key:$('#cKey'),dev:$('#cDev'),ch:$('#cCh'),offUrl:$('#cOff'),onUrl:$('#cOnU'),method:$('#cMeth'),prefix:$('#cPre')};
+function showType(){const t=F.type.value;$$('[data-for]').forEach(d=>d.hidden=d.dataset.for!==t);$('#cTest').hidden=!(t==='shelly'||t==='hook');showRecipe()}
+function showRecipe(){const t=+$('#cRec').value||1;$('#recipe').innerHTML=recipe(t).map(s=>`<li>${s}</li>`).join('');$('#cRec').previousElementSibling.textContent=`Steps for "${(F.prefix.value||'')}${M[t-1].name}"`}
+Object.keys(F).forEach(k=>F[k].value=S.conn[k]==null?'':S.conn[k]);
+F.type.addEventListener('change',showType);$('#cRec').addEventListener('change',showRecipe);F.prefix.addEventListener('input',showRecipe);showType();
+function readForm(){const c=Object.assign({},S.conn);Object.keys(F).forEach(k=>c[k]=F[k].value);if(c.server&&!/^https?:\/\//.test(c.server.trim()))c.server='https://'+c.server.trim();if(c.type!==S.conn.type||c.server!==S.conn.server)c.blind=false;return c}
+$('#cSave').addEventListener('click',()=>{S.conn=readForm();F.server.value=S.conn.server;save();hero();toast(S.conn.type==='manual'?'Saved. The app will guide you at the switch.':'Saved. Try "Test: reset to Blue" to check it.')});
+$('#cTest').addEventListener('click',()=>{S.conn=readForm();save();hero();audio();openSheet(1,null,true)});
+$('#cCopy').addEventListener('click',()=>{const t=+$('#cRec').value||1,txt=`${F.prefix.value||''}${M[t-1].name}\n`+recipe(t).map((s,i)=>`${i+1}. ${s}`).join('\n');try{navigator.clipboard.writeText(txt).then(()=>toast('Steps copied')).catch(()=>toast('Copy blocked'))}catch(e){toast('Copy blocked')}});
+
+/* settings */
+$$('#paceSeg button').forEach(b=>{b.setAttribute('aria-pressed',b.dataset.pace===S.pace);b.addEventListener('click',()=>{S.pace=b.dataset.pace;save();$$('#paceSeg button').forEach(x=>x.setAttribute('aria-pressed',x===b))})});
+$('#optBeep').checked=S.beep;$('#optBeep').addEventListener('change',e=>{S.beep=e.target.checked;save()});
+$('#optVoice').checked=S.voice;$('#optVoice').addEventListener('change',e=>{S.voice=e.target.checked;save()});
+const op=$('#optPal');op.value=S.palFresh?'f':String(S.palStart);
+op.addEventListener('change',()=>{if(op.value==='f'){S.palFresh=true;S.palStart=0}else{S.palFresh=false;S.palStart=+op.value}save()});
+
+/* toast and share */
+let tT=null;
+function toast(msg){const t=$('#toast');t.textContent=msg;t.hidden=false;clearTimeout(tT);tT=setTimeout(()=>t.hidden=true,4200)}
+$('#share').addEventListener('click',async()=>{
+ const d={title:'Pool lights',text:'Change the pool light colour from your phone',url:URL_SELF};
+ if(navigator.share){try{await navigator.share(d);return}catch(e){if(e.name==='AbortError')return}}
+ try{await navigator.clipboard.writeText(URL_SELF);toast('Link copied')}catch(e){toast(URL_SELF)}
+});
+
+if('serviceWorker' in navigator&&location.protocol==='https:')navigator.serviceWorker.register('sw.js').catch(()=>{});
+hero();
+window.__pl={plan,phases,scrollDelay,idxAt,S,PAL,T,recipe,hero,setPower};
+}
+</script>
+</body>
+</html>
