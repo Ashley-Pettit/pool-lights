@@ -103,7 +103,7 @@ svg.i{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;stroke
   </div>
   <div class="status">
     <span class="dot" aria-hidden="true"></span>
-    <div class="st"><span id="nowLbl">Last set</span><strong id="nowName">Nothing yet</strong></div>
+    <div class="st"><span id="nowLbl">Current light colour</span><strong id="nowName">Not known yet</strong></div>
   </div>
 </div>
 <div class="power" id="powerRow" hidden>
@@ -410,7 +410,7 @@ footer{padding:22px 2px calc(28px + env(safe-area-inset-bottom));color:var(--mut
 <script>
 {
 const $=s=>document.querySelector(s),$$=s=>document.querySelectorAll(s);
-const VER='1.5',BUILD='2c40064',URL_SELF='https://ashley-pettit.github.io/pool-lights/';
+const VER='1.6',BUILD='2aefff8',URL_SELF='https://ashley-pettit.github.io/pool-lights/';
 const ALL=['#2563ff','#19d3cf','#2fd16b','#ffb81c','#ff36b8','#ff2b2b','#eef3ff'];
 const M=[
  {name:'Blue',c:['#2563ff']},{name:'Aqua',c:['#19d3cf']},{name:'Green',c:['#2fd16b']},{name:'Gold',c:['#ffb81c']},
@@ -474,8 +474,8 @@ function marks(){
 }
 function hero(){
  clearInterval(hT);const m=S.mode,off=auto()&&S.power==='off';
- $('#nowLbl').textContent=off?'Lights off · last set':'Last set';
- $('#nowName').textContent=m?nameOf(m,S.pal):'Nothing yet';
+ $('#nowLbl').textContent=off?'Current light colour (lights off)':'Current light colour';
+ $('#nowName').textContent=m?nameOf(m,S.pal):'Not known yet';
  marks();power();
  const md=m?M[m-1]:null;
  if(off){setGlow('#0a2a36');return}

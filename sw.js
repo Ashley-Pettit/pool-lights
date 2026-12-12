@@ -1,4 +1,4 @@
-const CACHE = 'pool-lights-2c40064';
+const CACHE = 'pool-lights-2aefff8';
 const ASSETS = ['./', 'index.html', 'manifest.webmanifest', 'icon-192.png', 'icon-512.png', 'apple-touch-icon.png',
   ...['ready', 'off', 'on', 'hold', 'offnow', 'watch', 'done', 'changing'].map(k => `audio/emma/${k}.mp3`)];
 
