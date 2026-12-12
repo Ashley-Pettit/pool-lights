@@ -255,7 +255,7 @@ footer{padding:22px 2px calc(28px + env(safe-area-inset-bottom));color:var(--mut
   <summary class="rowb"><span class="ic"><svg class="i" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg></span><span class="tx"><b>Settings</b><small>Sounds, pace and palette start</small></span><svg class="i chev" viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg></summary>
   <div class="body sets">
     <div class="srow"><span>Beeps on each step</span><input type="checkbox" class="tg" id="optBeep" aria-label="Beeps on each step"></div>
-    <div class="srow"><span>Spoken cues<small>Says "Off" and "On"</small></span><input type="checkbox" class="tg" id="optVoice" aria-label="Spoken cues"></div>
+    <div class="srow"><span>Spoken cues<small>Emma says "Off" and "On"</small></span><input type="checkbox" class="tg" id="optVoice" aria-label="Spoken cues"></div>
     <div class="srow"><span>Flick pace<small>For the wall switch</small></span><div class="mini" id="paceSeg"><button type="button" data-pace="std">Standard</button><button type="button" data-pace="slow">Slow</button></div></div>
     <div class="field"><label for="optPal">Custom palette starts scrolling from</label><select id="optPal"></select></div>
   </div>
@@ -397,7 +397,7 @@ footer{padding:22px 2px calc(28px + env(safe-area-inset-bottom));color:var(--mut
 <script>
 {
 const $=s=>document.querySelector(s),$$=s=>document.querySelectorAll(s);
-const VER='1.2',BUILD='d3ac589',URL_SELF='https://ashley-pettit.github.io/pool-lights/';
+const VER='1.3',BUILD='fe8e436',URL_SELF='https://ashley-pettit.github.io/pool-lights/';
 const ALL=['#2563ff','#19d3cf','#2fd16b','#ffb81c','#ff36b8','#ff2b2b','#eef3ff'];
 const M=[
  {name:'Blue',c:['#2563ff']},{name:'Aqua',c:['#19d3cf']},{name:'Green',c:['#2fd16b']},{name:'Gold',c:['#ffb81c']},
@@ -475,8 +475,10 @@ function hero(){
 /* sound */
 let AC=null,VOICE=null,CLIP={},clipsTried=false;
 const CLIPS=['ready','off','hold','offnow','on','watch','done','changing'];
-function audio(){try{if(!AC)AC=new(window.AudioContext||window.webkitAudioContext)();if(AC.state==='suspended')AC.resume().catch(()=>{})}catch(e){AC=null}
- if(AC&&!clipsTried&&location.protocol==='https:'){clipsTried=true;CLIPS.forEach(k=>fetch(`audio/emma/${k}.mp3`).then(r=>r.ok?r.arrayBuffer():Promise.reject()).then(b=>AC.decodeAudioData(b)).then(buf=>{CLIP[k]=buf}).catch(()=>{}))}}
+function ctx(){try{if(!AC)AC=new(window.AudioContext||window.webkitAudioContext)()}catch(e){AC=null}return AC}
+function loadClips(){if(clipsTried||!/^https?:$/.test(location.protocol)||!ctx())return;clipsTried=true;CLIPS.forEach(k=>fetch(`audio/emma/${k}.mp3`).then(r=>r.ok?r.arrayBuffer():Promise.reject()).then(b=>new Promise((ok,no)=>AC.decodeAudioData(b,ok,no))).then(buf=>{CLIP[k]=buf}).catch(()=>{}))}
+function audio(){if(ctx()&&AC.state!=='running')AC.resume().catch(()=>{});loadClips()}
+loadClips();
 function beep(f,dur,when,vol){if(!S.beep||!AC)return;try{const t=AC.currentTime+(when||0),o=AC.createOscillator(),g=AC.createGain();o.type='sine';o.frequency.value=f;g.gain.setValueAtTime(0.0001,t);g.gain.exponentialRampToValueAtTime(vol||0.3,t+0.01);g.gain.exponentialRampToValueAtTime(0.0001,t+(dur||0.15));o.connect(g);g.connect(AC.destination);o.start(t);o.stop(t+(dur||0.15)+0.03)}catch(e){}}
 function pickVoice(){try{const vs=speechSynthesis.getVoices(),by=r=>vs.find(v=>r.test(v.name));VOICE=by(/emma/i)||vs.find(v=>/^en-GB/i.test(v.lang)&&/kate|serena|stephanie|martha|sonia|libby|female/i.test(v.name))||vs.find(v=>/^en-GB/i.test(v.lang))||vs.find(v=>/^en-AU/i.test(v.lang))||null}catch(e){}}
 if('speechSynthesis' in window){pickVoice();try{speechSynthesis.addEventListener('voiceschanged',pickVoice)}catch(e){}}

@@ -12,6 +12,7 @@ Live: https://ashley-pettit.github.io/pool-lights/
 - **Wi-Fi plug mode:** switches the power itself through the Shelly Cloud API or any pair of webhooks (Home Assistant and others).
 - **Kogan SmarterHome power board:** runs one Tap-to-Run scene per colour through Siri Shortcuts, with the exact steps for each scene and the socket used.
 - **iPhone Shortcuts mode:** the same idea for Smart Life, Arlec or Tapo plugs.
+- Spoken cues in the Kokoro "bf_emma" voice (audio/emma), recorded at speed 1.13.
 - Remembers which mode the lights are in, and can be installed to the home screen.
 - Swipe a panel down to close it. When installed, pull down to refresh.
 
