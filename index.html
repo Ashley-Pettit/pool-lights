@@ -103,8 +103,7 @@ svg.i{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;stroke
   </div>
   <div class="status">
     <span class="dot" aria-hidden="true"></span>
-    <div class="st"><span id="nowLbl">Showing now</span><strong id="nowName">Not set yet</strong></div>
-    <button class="pill" id="fix" type="button">Set</button>
+    <div class="st"><span id="nowLbl">Last set</span><strong id="nowName">Nothing yet</strong></div>
   </div>
 </div>
 <div class="power" id="powerRow" hidden>
@@ -116,7 +115,10 @@ svg.i{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;stroke
 
 <div class="colB">
 <style>
-.seg{display:grid;grid-template-columns:repeat(3,1fr);gap:4px;padding:4px;margin-top:20px;border-radius:14px;background:var(--s1);border:1px solid var(--line)}
+.ask{margin:24px 2px 0}
+.ask h2{font-size:24px}
+.ask p{margin:5px 0 0;color:var(--mut);font-size:14px;line-height:1.4}
+.seg{display:grid;grid-template-columns:repeat(3,1fr);gap:4px;padding:4px;margin-top:14px;border-radius:14px;background:var(--s1);border:1px solid var(--line)}
 .seg button{min-height:40px;border:0;border-radius:10px;background:transparent;color:var(--mut);font-weight:600;font-size:15px}
 .seg button[aria-selected=true]{background:var(--s3);color:var(--ink);box-shadow:0 1px 0 rgba(255,255,255,.06) inset,0 4px 12px -4px rgba(0,0,0,.5)}
 .pane{margin-top:12px;padding:16px 14px;border-radius:20px;background:var(--s1);border:1px solid var(--line)}
@@ -136,12 +138,13 @@ svg.i{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;stroke
 .show span.d{font-size:13px;color:var(--mut)}
 .show[aria-current=true]{border-color:var(--acc);box-shadow:inset 0 0 0 1px var(--acc)}
 </style>
+<div class="ask"><h2>What colour do you want?</h2><p id="askSub">Tap one. The app resets the lights to Blue, then steps them to your pick.</p></div>
 <div class="seg" role="tablist" aria-label="Light options">
   <button role="tab" type="button" id="t-fixed" aria-controls="p-fixed" data-tab="fixed">Colours</button>
   <button role="tab" type="button" id="t-shows" aria-controls="p-shows" data-tab="shows">Shows</button>
   <button role="tab" type="button" id="t-custom" aria-controls="p-custom" data-tab="custom">Custom</button>
 </div>
-<div class="pane" id="p-fixed" role="tabpanel" aria-labelledby="t-fixed"><p class="lead" id="leadFixed">Seven solid colours. Tap one and the app works out the quickest way there.</p><div class="orbs" id="fixed"></div></div>
+<div class="pane" id="p-fixed" role="tabpanel" aria-labelledby="t-fixed"><p class="lead" id="leadFixed">Seven solid colours.</p><div class="orbs" id="fixed"></div></div>
 <div class="pane" id="p-shows" role="tabpanel" aria-labelledby="t-shows" hidden><p class="lead">Six built-in colour shows.</p><div class="shows" id="shows"></div></div>
 <div class="pane" id="p-custom" role="tabpanel" aria-labelledby="t-custom" hidden><p class="lead" id="leadCustom">Any of the 16 palette colours. The light scrolls through them and the app catches the one you picked.</p><div class="orbs sm" id="pal"></div></div>
 
@@ -194,7 +197,6 @@ footer{padding:22px 2px calc(28px + env(safe-area-inset-bottom));color:var(--mut
 </style>
 <div class="card">
   <button class="rowb" type="button" id="syncBtn"><span class="ic"><svg class="i" viewBox="0 0 24 24"><path d="M20 11a8 8 0 0 0-14.3-4.9L4 8"/><path d="M4 3v5h5"/><path d="M4 13a8 8 0 0 0 14.3 4.9L20 16"/><path d="M20 21v-5h-5"/></svg></span><span class="tx"><b>Re-sync the lights</b><small>Lights showing different colours? Resets them all to Blue.</small></span><svg class="i chev" viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg></button>
-  <button class="rowb" type="button" id="fix2"><span class="ic"><svg class="i" viewBox="0 0 24 24"><path d="M4 20h4L19 9l-4-4L4 16z"/></svg></span><span class="tx"><b>Correct the current colour</b><small>Tell the app what the pool is showing right now.</small></span><svg class="i chev" viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg></button>
 </div>
 
 <details class="card" id="connCard">
@@ -272,7 +274,7 @@ footer{padding:22px 2px calc(28px + env(safe-area-inset-bottom));color:var(--mut
  .grid2{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:32px;align-items:start}
  .colA{position:sticky;top:24px}
  .water{height:420px}
- .seg{margin-top:0}
+ .ask{margin-top:0}
 }
 .layer{position:fixed;inset:0;z-index:20;display:flex;align-items:flex-end;justify-content:center}
 .scrim{position:absolute;inset:0;background:rgba(0,5,9,.66);-webkit-backdrop-filter:blur(3px);backdrop-filter:blur(3px);animation:fade .2s}
@@ -302,6 +304,13 @@ footer{padding:22px 2px calc(28px + env(safe-area-inset-bottom));color:var(--mut
 .note{color:var(--mut);font-size:14px;margin:12px 0 0;line-height:1.45}
 .trow{display:flex;align-items:center;justify-content:space-between;gap:14px;margin-top:14px;padding:12px 14px;border-radius:14px;background:var(--s2);border:1px solid var(--line)}
 .trow .tlab{flex:1;cursor:pointer;-webkit-user-select:none;user-select:none}
+.eyebrow{display:block;font-size:13px;font-weight:600;color:var(--acc);margin-bottom:2px}
+.curpick{margin-top:8px;padding:12px;border-radius:14px;background:var(--s2);border:1px solid var(--line)}
+.cpl{margin:0 0 10px;font-size:14px;font-weight:600}
+.cps{display:grid;grid-template-columns:repeat(auto-fill,minmax(100px,1fr));gap:6px}
+.cp{display:flex;align-items:center;gap:7px;padding:6px 8px;min-height:42px;border-radius:11px;background:var(--bg);border:1px solid var(--line);font-size:13px;font-weight:600;text-align:left;line-height:1.15}
+.cp i{width:18px;height:18px;border-radius:50%;flex:none}
+.cp[aria-pressed=true]{border-color:var(--acc);box-shadow:inset 0 0 0 1px var(--acc)}
 .trow b{display:block;font-size:15px}
 .trow small{display:block;color:var(--mut);font-size:13px}
 .wide{width:100%;margin-top:16px;min-height:54px;font-size:17px}
@@ -315,10 +324,13 @@ footer{padding:22px 2px calc(28px + env(safe-area-inset-bottom));color:var(--mut
   <div class="scrim" data-close></div>
   <div class="panel" role="dialog" aria-modal="true" aria-labelledby="sTitle">
     <div class="grab"></div>
-    <div class="shead"><i class="sorb" id="sDot"></i><div><h3 id="sTitle"></h3><p id="sKind"></p></div></div>
+    <div class="shead"><i class="sorb" id="sDot"></i><div><span class="eyebrow" id="sEye">Colour you want</span><h3 id="sTitle"></h3><p id="sKind"></p></div></div>
     <div class="stats" id="sStats"><div><b id="sSteps"></b><span id="sStepsL">switch flicks</span></div><div><b id="sTime"></b><span>start to finish</span></div></div>
     <div class="track" id="sPath"></div>
-    <div class="trow" id="sResetRow"><label for="sReset" class="tlab"><b>Start with a reset</b><small id="sResetSub">Use if the lights might be out of sync</small></label><input type="checkbox" class="tg" id="sReset" role="switch"><button class="pill" type="button" id="sResetSet" hidden>Set colour</button></div>
+    <div id="sAdvBox">
+      <div class="trow"><label for="sAdv" class="tlab"><b>Start from the colour showing now</b><small>Advanced. Skips the reset so it's quicker, but you need to pick exactly what the pool is showing.</small></label><input type="checkbox" class="tg" id="sAdv" role="switch"></div>
+      <div class="curpick" id="sCur" hidden><p class="cpl">What's the pool showing right now?</p><div class="cps" id="sCurList"></div></div>
+    </div>
     <p class="note" id="sNote"></p>
     <button class="primary wide" type="button" id="sGo">Start</button>
     <button class="textbtn" type="button" data-close>Cancel</button>
@@ -390,7 +402,7 @@ footer{padding:22px 2px calc(28px + env(safe-area-inset-bottom));color:var(--mut
   </div>
   <div class="rfoot">
     <button class="big" id="rSee" type="button" hidden>I can see it now: switch off</button>
-    <div class="rdone" id="rDone" hidden><button type="button" class="fill" id="rOk"><span>Looks right</span></button><button type="button" id="rWrong">It's showing something else</button></div>
+    <div class="rdone" id="rDone" hidden><button type="button" class="fill" id="rOk"><span>Looks right</span></button><button type="button" id="rWrong">Not right? Run it again</button></div>
   </div>
 </div>
 <div class="toast" id="toast" role="status" hidden></div>
@@ -398,7 +410,7 @@ footer{padding:22px 2px calc(28px + env(safe-area-inset-bottom));color:var(--mut
 <script>
 {
 const $=s=>document.querySelector(s),$$=s=>document.querySelectorAll(s);
-const VER='1.4',BUILD='f8d64d7',URL_SELF='https://ashley-pettit.github.io/pool-lights/';
+const VER='1.5',BUILD='2c40064',URL_SELF='https://ashley-pettit.github.io/pool-lights/';
 const ALL=['#2563ff','#19d3cf','#2fd16b','#ffb81c','#ff36b8','#ff2b2b','#eef3ff'];
 const M=[
  {name:'Blue',c:['#2563ff']},{name:'Aqua',c:['#19d3cf']},{name:'Green',c:['#2fd16b']},{name:'Gold',c:['#ffb81c']},
@@ -462,9 +474,8 @@ function marks(){
 }
 function hero(){
  clearInterval(hT);const m=S.mode,off=auto()&&S.power==='off';
- $('#nowLbl').textContent=off?'Lights off · set to':m?'Showing now':'Not set yet';
- $('#nowName').textContent=m?nameOf(m,S.pal):'Tap Set to start';
- $('#fix').textContent=m?'Change':'Set';
+ $('#nowLbl').textContent=off?'Lights off · last set':'Last set';
+ $('#nowName').textContent=m?nameOf(m,S.pal):'Nothing yet';
  marks();power();
  const md=m?M[m-1]:null;
  if(off){setGlow('#0a2a36');return}
@@ -515,7 +526,7 @@ function power(){
  $('#connNoteT').textContent=t==='shelly'?'Shelly connected, switching is hands-free':t==='hook'?'Webhooks connected, switching is hands-free':t==='kogan'?'Kogan board connected through your Siri scenes':'Colours run your iPhone Shortcuts';
  $('#connBadge').textContent=LABEL[t]||'Off';$('#connBadge').classList.toggle('on',t!=='manual');
  $('#connSub').textContent=t==='manual'?'Switch the lights hands-free':'Connected. Tap to change';
- $('#leadFixed').textContent=auto()?'Seven solid colours. Tap one and the plug does the switching.':t==='kogan'?'Seven solid colours. Tap one and its Kogan scene runs.':t==='shortcut'?'Seven solid colours. Tap one and its scene runs.':'Seven solid colours. Tap one and the app works out the quickest way there.';
+ $('#askSub').textContent=auto()?'Tap one. The plug resets the lights to Blue, then steps them to your pick.':isSC()?'Tap one and its scene runs. Every scene starts from Blue.':'Tap one. The app resets the lights to Blue, then counts you through each flick.';
  $('#leadCustom').textContent=isSC()?"Custom colours aren't in your scenes, so the app guides you through these: switch the power point off and on when it says.":'Any of the 16 palette colours. The light scrolls through them and the app catches the one you picked.';
  if(!a)return;
  $('#pOn').setAttribute('aria-pressed',S.power==='on');$('#pOff').setAttribute('aria-pressed',S.power==='off');
@@ -529,12 +540,12 @@ $('#pOff').addEventListener('click',async()=>{try{await powerTo(false);toast('Li
 $('#pOn').addEventListener('click',async()=>{try{await powerTo(true);toast('Lights on')}catch(e){toast(e.message)}hero()});
 
 /* planning */
-function plan(t,force){
- const p=auto()?AUTO:(PACE[S.pace]||PACE.std),flick=p.off+p.on,rs=(auto()?AUTO.rs:RESYNC)+p.on,cur=S.mode;
+function plan(t,adv){
+ const p=auto()?AUTO:(PACE[S.pace]||PACE.std),flick=p.off+p.on,rs=(auto()?AUTO.rs:RESYNC)+p.on,cur=adv?S.mode:null;
  let fwd=null;
  if(cur){fwd=(t-cur+14)%14;if(fwd===0&&t===14)fwd=14}
  const costF=fwd==null?Infinity:fwd*flick,costR=rs+(t-1)*flick;
- const reset=!!force||cur==null||costR<costF;
+ const reset=cur==null||costR<costF;
  const flicks=reset?t-1:fwd;
  const path=[];let m=reset?1:cur;
  if(reset)path.push({reset:1,mode:1});
@@ -570,36 +581,35 @@ function openSheet(m,p,sync){
  const dot=$('#sDot');dot.style.background=sync?'#2563ff':fill(m,p);dot.style.boxShadow=`0 0 26px -2px ${sync?'#2563ff':colourOf(m,p)}`;
  $('#sTitle').textContent=sync?'Re-sync the lights':m===14?PAL[p][0]:M[m-1].name;
  $('#sKind').textContent=sync?'Every light goes to Blue, together':m===14?'Custom palette colour':M[m-1].show?`Light show · mode ${m}`:`Solid colour · mode ${m}`;
- const unk=S.mode==null;
- $('#sReset').checked=!!sync||unk;$('#sReset').hidden=unk;$('#sResetSet').hidden=!unk;
- $('#sResetSub').textContent=unk?"The app doesn't know the current colour yet, so it starts with a reset. Set the colour to skip it.":'Use if the lights might be out of sync';
- $('#sResetRow').hidden=!!sync;
+ $('#sEye').hidden=!!sync;$('#sAdvBox').hidden=!!sync;$('#sAdv').checked=!!S.adv;renderCur();
  fillSheet();openLayer('#sheet');
 }
 function fillSheet(){
- const {m,p,sync}=pending,pl=plan(m,$('#sReset').checked||sync),a=auto();
- const same=!pl.reset&&pl.flicks===0;
+ const {m,p,sync}=pending,adv=!sync&&!!S.adv,pl=plan(m,adv),a=auto(),needCur=adv&&S.mode==null;
+ const same=!needCur&&!pl.reset&&pl.flicks===0;
  const secs=Math.round((a?2.5:LEAD)+pl.secs+(m===14?scrollDelay(p)+(a?AUTO.poff:PALOFF):0));
  $('#sStats').hidden=same;
  $('#sSteps').textContent=(pl.reset?1:0)+pl.flicks+(m===14?1:0);$('#sStepsL').textContent=a?'power switches':'switch flicks';
  $('#sTime').textContent=secs+' s';
  const st=[];
- if(S.mode&&!pl.reset)st.push(`<span class="stp now"><i style="background:${fill(S.mode,S.pal)}"></i>Now</span>`);
+ if(adv&&S.mode&&!pl.reset)st.push(`<span class="stp now"><i style="background:${fill(S.mode,S.pal)}"></i>Now</span>`);
  pl.path.forEach((x,i)=>{const end=i===pl.path.length-1&&m!==14;st.push(`<span class="stp${end?' end':''}"><i style="background:${fill(x.mode,null)}"></i>${x.reset?'Reset':esc(M[x.mode-1].name)}</span>`)});
  if(m===14)st.push(`<span class="stp end"><i style="background:${PAL[p][1]}"></i>${esc(PAL[p][0])}</span>`);
  $('#sPath').innerHTML=same?'':st.join('');
  let note;
- if(same)note=`The lights are already on ${M[m-1].name}. Turn on "Start with a reset" to run it anyway.`;
+ if(needCur)note="Pick what the pool is showing right now, or turn off the advanced option to start with a reset.";
+ else if(same)note=`The pool is already on ${M[m-1].name}. Turn off the advanced option to run it with a reset.`;
  else if(a)note='The plug does all the switching. Watch the pool, or keep this screen open to follow along.';
  else if(isSC())note="Custom colours aren't in your scenes, so this one is guided. Stand at the power point with the lights on and switch when the app says.";
  else note='Stand at the light switch with the lights on. The app tells you exactly when to switch off and on.';
  if(!same&&m===14)note+=` At Custom colour the light scrolls from ${PAL[S.palStart][0]} to ${PAL[p][0]}, then the power stays off about 11 seconds to save it.${a?'':' If you see it before the countdown ends, tap "I can see it now".'}`;
  $('#sNote').textContent=note;
- $('#sGo').disabled=same;$('#sGo').textContent=a?'Change colour':"I'm at the switch, start";
+ $('#sGo').disabled=same||needCur;$('#sGo').textContent=needCur?"Pick what's showing now":a?'Change colour':"I'm at the switch, start";
 }
-$('#sReset').addEventListener('change',fillSheet);
-$('#sResetSet').addEventListener('click',()=>{reopen=pending;closeLayer('#sheet');openPicker()});
-$('#sGo').addEventListener('click',()=>{audio();const {m,p,sync}=pending,pl=plan(m,$('#sReset').checked||sync);$('#sheet').hidden=true;startRun(phases(pl,m===14?p:null))});
+function renderCur(){$('#sCur').hidden=!S.adv;$('#sCurList').innerHTML=M.map((x,i)=>`<button type="button" class="cp" data-cur="${i+1}" aria-pressed="${S.mode===i+1}"><i style="background:${fill(i+1,i===13?S.pal:null)}"></i>${x.name}</button>`).join('')}
+$('#sAdv').addEventListener('change',e=>{S.adv=e.target.checked;save();renderCur();fillSheet()});
+let lastT=null;
+$('#sGo').addEventListener('click',()=>{audio();const {m,p,sync}=pending,pl=plan(m,!sync&&!!S.adv);lastT={m,p,sync};$('#sheet').hidden=true;startRun(phases(pl,m===14?p:null))});
 function afterPick(){if(!reopen)return;const r=reopen;reopen=null;openSheet(r.m,r.p,r.sync)}
 
 /* shortcuts mode */
@@ -612,7 +622,8 @@ function runShortcut(m){
 
 /* clicks */
 document.addEventListener('click',e=>{
- const b=e.target.closest('[data-m],[data-p],[data-k],[data-close]');if(!b)return;
+ const b=e.target.closest('[data-m],[data-p],[data-k],[data-cur],[data-close]');if(!b)return;
+ if(b.dataset.cur!=null){S.mode=+b.dataset.cur;save();renderCur();fillSheet();return}
  if(b.dataset.close!=null){const id=b.closest('.layer').id;closeLayer('#'+id);if(id==='picker')afterPick();return}
  if(b.dataset.k!=null){const k=+b.dataset.k;S.mode=k||null;save();closeLayer('#picker');hero();if(!reopen)toast(k?`Got it. Counting from ${nameOf(S.mode,S.pal)}.`:'No worries. The next change starts with a reset.');afterPick();return}
  if(b.dataset.p!=null){openSheet(14,+b.dataset.p);return}
@@ -620,7 +631,6 @@ document.addEventListener('click',e=>{
 });
 document.addEventListener('keydown',e=>{if(e.key!=='Escape')return;if(!$('#sheet').hidden)closeLayer('#sheet');else if(!$('#picker').hidden){closeLayer('#picker');afterPick()}});
 const openPicker=()=>{openLayer('#picker');const f=$('#picks button');f&&f.focus({preventScroll:true})};
-$('#fix').addEventListener('click',openPicker);$('#fix2').addEventListener('click',openPicker);
 $('#syncBtn').addEventListener('click',()=>openSheet(1,null,true));
 
 /* runner */
@@ -743,7 +753,7 @@ $('#rStop').addEventListener('click',async()=>{
  save();toast(S.mode?`Stopped. Lights should be on ${nameOf(S.mode,S.pal)}.`:a?'Stopped. Lights are back on. Tap Set if the colour looks wrong.':'Stopped mid-step. Turn the lights on, then tap Set.');
 });
 $('#rOk').addEventListener('click',closeRun);
-$('#rWrong').addEventListener('click',()=>{closeRun();openPicker()});
+$('#rWrong').addEventListener('click',()=>{closeRun();if(lastT)openSheet(lastT.m,lastT.p,lastT.sync)});
 
 /* connection form */
 const F={type:$('#cType'),server:$('#cServer'),key:$('#cKey'),dev:$('#cDev'),ch:$('#cCh'),offUrl:$('#cOff'),onUrl:$('#cOnU'),method:$('#cMeth'),prefix:$('#cPre'),sock:$('#cSock')};
@@ -802,7 +812,7 @@ $('#share').addEventListener('click',async()=>{
  try{await navigator.clipboard.writeText(URL_SELF);toast('Link copied')}catch(e){toast(URL_SELF)}
 });
 
-if('serviceWorker' in navigator&&location.protocol==='https:')navigator.serviceWorker.register('sw.js').catch(()=>{});
+if('serviceWorker' in navigator&&location.protocol==='https:'){const had=!!navigator.serviceWorker.controller;let rl=false;navigator.serviceWorker.addEventListener('controllerchange',()=>{if(!had||rl)return;rl=true;location.reload()});navigator.serviceWorker.register('sw.js',{updateViaCache:'none'}).then(r=>r.update()).catch(()=>{})}
 hero();
 window.__pl={plan,phases,scrollDelay,idxAt,S,PAL,T,recipe,hero,setPower,openSheet};
 }

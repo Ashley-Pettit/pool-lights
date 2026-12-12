@@ -1,4 +1,4 @@
-const CACHE = 'pool-lights-f8d64d7';
+const CACHE = 'pool-lights-2c40064';
 const ASSETS = ['./', 'index.html', 'manifest.webmanifest', 'icon-192.png', 'icon-512.png', 'apple-touch-icon.png',
   ...['ready', 'off', 'on', 'hold', 'offnow', 'watch', 'done', 'changing'].map(k => `audio/emma/${k}.mp3`)];
 
@@ -14,12 +14,12 @@ self.addEventListener('activate', e => {
   );
 });
 
-// Network first so updates show straight away; cache only when offline.
+// Network first, checking GitHub for a newer copy every time; cache only when offline.
 self.addEventListener('fetch', e => {
   const url = new URL(e.request.url);
   if (e.request.method !== 'GET' || url.origin !== location.origin) return;
   e.respondWith(
-    fetch(e.request)
+    fetch(e.request, { cache: 'no-cache' })
       .then(res => {
         const copy = res.clone();
         caches.open(CACHE).then(c => c.put(e.request, copy));
