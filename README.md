@@ -1,8 +1,37 @@
 # Pool lights
 
-Phone app for changing the colour of Aqua-Quip Evo (InstaTouch enabled) pool lights.
+Change the colour of your pool lights from your phone. Pick a colour and the app tells you exactly when to switch the lights off and on to get there.
 
-Live: https://ashley-pettit.github.io/pool-lights/
+It works with **Aqua-Quip Evo** pool lights (the InstaTouch kind).
+
+## Get started
+
+There's nothing to install.
+
+1. [Open Pool lights](https://ashley-pettit.github.io/pool-lights/) on your phone.
+2. Pick the colour you want.
+3. Press **Start**, stand at the light switch and follow the big **OFF** and **ON** prompts. It talks and beeps too, so you don't have to watch the screen.
+
+**Want it on your phone like a normal app?** Open the link on your phone. On iPhone, tap **Share**, then **Add to Home Screen**. On Android, open the browser menu and tap **Add to Home screen**.
+
+## Want it to do the switching for you?
+
+If your pool lights run through a Wi-Fi plug, the app can do it hands-free. Setting that up is a bit fiddly, so let Claude walk you through it. Paste this into [Claude](https://claude.ai) (or another AI):
+
+```
+Read https://github.com/Ashley-Pettit/pool-lights and help me set up the Pool lights app with my Wi-Fi plug.
+Go one step at a time and wait for me after each one. I'm not technical.
+My plug is a: (Shelly, Kogan SmarterHome, Smart Life, Arlec, Tapo, or whatever yours is)
+My phone is an: (iPhone or Android)
+```
+
+If the app shows you a list of steps, press **Copy these steps** and paste them into the same chat.
+
+---
+
+# The nerdy bit
+
+Everything below is for people who want to know how it works or change it.
 
 ## What it does
 
